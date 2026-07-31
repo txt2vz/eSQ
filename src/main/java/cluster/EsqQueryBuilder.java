@@ -1,11 +1,7 @@
 package cluster;
 
-import io.jenetics.Genotype;
-import io.jenetics.IntegerChromosome;
-import io.jenetics.IntegerGene;
 import org.apache.lucene.search.BooleanClause;
 import org.apache.lucene.search.BooleanQuery;
-import org.apache.lucene.search.Query;
 import org.apache.lucene.search.TermQuery;
 
 import java.util.HashSet;
@@ -31,34 +27,20 @@ public class EsqQueryBuilder {
         this.MAX_INTERSECT_LIST_SIZE = maxIntersectListSize;
     }
 
-    public BooleanQuery.Builder[] buildQueries(final Genotype<IntegerGene> gt, final int k) {// throws
-                                                                                             // java.io.IOException {
-        switch (builderMethod) {
-            case SINGLE:
-                return getSingleWordQueries(((IntegerChromosome) gt.get(1)).toArray(), k);
-            case INTERSECT:
-                return getIntersectQueries(((IntegerChromosome) gt.get(1)).toArray(),
-                        ((IntegerChromosome) gt.get(2)).toArray(), k);
-            default:
-                throw new IllegalStateException("Unexpected BuilderMethod: " + builderMethod);
-        }
-    }
-
-    public BooleanQuery.Builder[] getSingleWordQueries(int[] intChromosome, final int k) {
+    public BooleanQuery.Builder[] getIntersectQueriesN(List<Integer> rootChromosome, int[] intersectChromosome,
+            final int k) {
         BooleanQuery.Builder[] arrayOfBuilders = new BooleanQuery.Builder[k];
-        for (int i = 0; i < k; i++) {
-            final int allele = intChromosome[i];
-            arrayOfBuilders[i] = new BooleanQuery.Builder().add(tql.get(allele), booleanClauseOccur);
-        }
-        return arrayOfBuilders;
-    }
+      
+        for (int i = 0; i < rootChromosome.size(); i++) {
+            final int rootAllele = rootChromosome.get(i);
 
-    public BooleanQuery.Builder[] getIntersectQueries(int[] rootChromosome, int[] intersectChromosome, final int k) {
-        BooleanQuery.Builder[] arrayOfBuilders = new BooleanQuery.Builder[k];
-
-        for (int i = 0; i < k; i++) {
-            final int rootAllele = rootChromosome[i];
+            if (rootAllele < 0) {
+                continue;
+            }
             arrayOfBuilders[i] = new BooleanQuery.Builder().add(tql.get(rootAllele), booleanClauseOccur);
+            if (builderMethod == EsqQueryBuilderMethod.SINGLE   ) {
+                continue;
+            }
             String rootWord = tql.get(rootAllele).getTerm().text();
             List<TermQuery> intersectTermQueryList = orderedIntersectMap.get(rootWord);
 

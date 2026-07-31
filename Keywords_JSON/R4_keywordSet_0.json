@@ -2,20 +2,19 @@
     "dataSetName": "R4",
     "keyWordClusters": [
         [
-            "money",
-            "bank"
+            "oil"
         ],
         [
-            "wheat",
-            "tonnes"
+            "vs"
         ],
         [
-            "cts",
-            "shr"
+            "wheat"
         ],
         [
-            "oil",
-            "ecuador"
+            "dollar"
+        ],
+        [
+            "money"
         ]
     ]
 }

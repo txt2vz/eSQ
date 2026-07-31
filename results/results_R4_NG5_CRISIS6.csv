@@ -1,0 +1,7 @@
+dataset,ComplementNB_ARI,ComplementNB_V,keyword_file,num_classes,num_clusters,clusterCountError,base_ARI,base_V,timestamp
+crisis6,0.724354,0.768691,CRISIS6_keywordSet_0.json,6,6,0,0.922401,0.938687,2026-06-30 13:40:10
+crisis6,0.724354,0.768691,CRISIS6_keywordSet_1.json,6,6,0,0.922401,0.938687,2026-06-30 13:40:13
+NG5,0.875015,0.848128,NG5_keywordSet_0.json,5,5,0,0.939446,0.918085,2026-06-30 13:40:14
+NG5,0.867806,0.845312,NG5_keywordSet_1.json,5,5,0,0.932665,0.911707,2026-06-30 13:40:16
+R4,0.890433,0.852435,R4_keywordSet_0.json,4,4,0,0.892457,0.865491,2026-06-30 13:40:16
+R4,0.890433,0.852435,R4_keywordSet_1.json,4,4,0,0.892457,0.865491,2026-06-30 13:40:16

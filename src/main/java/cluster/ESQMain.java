@@ -25,16 +25,16 @@ import org.apache.commons.io.FileUtils;
 
 public class ESQMain {
 
-    static final double K_PENALTY = 0.03d;
+    static final double K_PENALTY = 0.04d;
     static EsqQueryBuilder esqQueryBuilder;
-    static EsqQueryBuilderMethod eSqQueryBuilderMethod = EsqQueryBuilderMethod.INTERSECT;
+    static EsqQueryBuilderMethod eSqQueryBuilderMethod = EsqQueryBuilderMethod.SINGLE;
 
     final static int popSize = 100;
-    final static int maxGen = 1200;
+    final static int maxGen = 2000;
     final static int maxWordListValue = 80;
     final static int maxK = 8;
     final static int minK = 2;
-    final static int maxIntersectListSize = 2;
+    final static int maxIntersectListSize = 1;
     final static int numberOfJobs = 2;
     final static int numberMaxFitJobs = 5;
     final static boolean expandKeywordClustersWithPython = true;
@@ -52,11 +52,35 @@ public class ESQMain {
     // IndexEnum.R6
     );
 
+    static BooleanQuery.Builder[] getBooleanQueryBuildersFromGenotype(final Genotype<IntegerGene> gt) {
+
+        int[] chrome0 = ((IntegerChromosome) gt.get(0)).toArray();
+        List<Integer> rootWordList = new ArrayList<>();
+
+        for (int i = 0; i < chrome0.length; i++) {           
+            if (chrome0[i] >= 0) {
+                rootWordList.add(chrome0[i]);
+            }
+        }
+        
+        final int k = rootWordList.size();
+        if (k < 2) {
+            return null;
+        }
+        BooleanQuery.Builder[] bqbArray = esqQueryBuilder.getIntersectQueriesN(rootWordList,
+                ((IntegerChromosome) gt.get(1)).toArray(), k);
+        
+        return bqbArray;
+    }
+
     static double searchQueryFitness(final Genotype<IntegerGene> gt) {
 
-        final int k = (gt.get(0)).get(0).allele();
-        BooleanQuery.Builder[] bqbArray;
-        bqbArray = esqQueryBuilder.buildQueries(gt, k);
+        BooleanQuery.Builder[] bqbArray = getBooleanQueryBuildersFromGenotype(gt);
+        final int k = bqbArray.length;
+        if (k < 2 || bqbArray == null) {
+            return Double.NEGATIVE_INFINITY;
+        }
+
         QuerySet querySet = new QuerySet(bqbArray);
         final int uniqueHits = querySet.getTotalHitsReturnedByOnlyOneQuery();
         return uniqueHits * (1.0 - (K_PENALTY * k));
@@ -88,13 +112,15 @@ public class ESQMain {
                 QuerySet[] bestJobQuerySet = new QuerySet[1];
 
                 IntStream.range(0, numberMaxFitJobs).forEach(maxFitjob -> {
+               
 
                     esqQueryBuilder = new EsqQueryBuilder(Indexes.termQueryList, Indexes.orderedIntersectMap,
                             eSqQueryBuilderMethod, maxIntersectListSize);
 
                     final Factory<Genotype<IntegerGene>> gtf = Genotype.of(
-                            IntegerChromosome.of(minK, maxK, 1), // possible values of k
-                            IntegerChromosome.of(0, maxWordListValue, maxK), // rootword
+                            // IntegerChromosome.of(minK, maxK, 1), // possible values of k
+                            // -1 indicates no root word to be added to the query
+                            IntegerChromosome.of(-1, maxWordListValue, maxK), // rootword
 
                             // intersect word -1 indicates no word to be added to the query
                             IntegerChromosome.of(-1, maxIntersectListSize, maxIntersectListSize * maxK));
@@ -104,12 +130,9 @@ public class ESQMain {
                                     ESQMain::searchQueryFitness, gtf)
                             .populationSize(popSize)
                             .selector(new TournamentSelector<>(3))
-                            .alterers(
-                                    PartialAlterer.of(new MeanAlterer<IntegerGene, Double>(0.1), 0),
-                                    PartialAlterer.of(new GaussianMutator<IntegerGene, Double>(0.3), 0),
-                                    PartialAlterer.of(new SinglePointCrossover<IntegerGene, Double>(0.3), 1),
-                                    PartialAlterer.of(new SinglePointCrossover<IntegerGene, Double>(0.3), 2),
-                                    new Mutator<>(0.1))
+                            .alterers(                                   
+                                    new SinglePointCrossover<>(0.2),
+                                    new Mutator<>(0.2))
                             .build();
 
                     final EvolutionStatistics<Double, ?> statistics = EvolutionStatistics.ofNumber();
@@ -123,23 +146,20 @@ public class ESQMain {
                                         Genotype<IntegerGene> g = ind.bestPhenotype().genotype();
                                         final int k0 = (g.get(0)).get(0).allele();
                                         fitness.set(ind.bestPhenotype().fitness());
+                                        BooleanQuery.Builder[] arrayOfQueryBuilders = getBooleanQueryBuildersFromGenotype(g);
+                                        final int kForBestIndividual = arrayOfQueryBuilders.length;
 
-                                        if (ind.generation() % 90 == 0) {
+                                        if (ind.generation() % 100 == 0) {
                                             System.out.println("Gen: " + ind.generation() + " Index: " + index.name()
-                                                    + " bestPhenoFit: " + ind.bestFitness() + " k: " + k0);
+                                                    + " bestPhenoFit: " + ind.bestFitness() + " k: " + kForBestIndividual);
                                         }
                                     })
                                     .peek(statistics)
                                     .collect(toBestPhenotype());
 
                     jeneticsResultList.add(jeneticsResult);
-                    Genotype<IntegerGene> genotype = jeneticsResult.genotype();
-
-                    final int k = (genotype.get(0)).get(0).allele();
-                    BooleanQuery.Builder[] arrayOfQueryBuilders;
-
-                    arrayOfQueryBuilders = esqQueryBuilder.buildQueries(genotype, k);
-
+                    Genotype<IntegerGene> genotype = jeneticsResult.genotype();                  
+                    BooleanQuery.Builder[] arrayOfQueryBuilders = getBooleanQueryBuildersFromGenotype(genotype);                
                     QuerySet querySet = new QuerySet(arrayOfQueryBuilders);
                     querySet.printQueryMap();
 
@@ -148,7 +168,7 @@ public class ESQMain {
                         bestJobQuerySet[0] = querySet;
                     }
 
-                    System.out.println("Gen: " + jeneticsResult.generation() + " Fitness: " + jeneticsResult.fitness());
+                    System.out.println("Gen: " + jeneticsResult.generation() + " Fitness: " + jeneticsResult.fitness() );
                     System.out.println("*********************************************************** \n");
                 });
 
