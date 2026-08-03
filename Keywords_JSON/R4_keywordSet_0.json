@@ -2,19 +2,25 @@
     "dataSetName": "R4",
     "keyWordClusters": [
         [
-            "oil"
-        ],
-        [
-            "vs"
-        ],
-        [
+            "tonnes",
+            "soviet",
+            "grain",
             "wheat"
         ],
         [
-            "dollar"
+            "money",
+            "central"
         ],
         [
-            "money"
+            "cts",
+            "net",
+            "profit"
+        ],
+        [
+            "saudi"
+        ],
+        [
+            "exports"
         ]
     ]
 }

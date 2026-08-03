@@ -23,7 +23,7 @@ task runESQ(type: JavaExec) {
     group = "Execution"
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'cluster.ESQMain'
-    jvmArgs += ['--add-modules', 'jdk.incubator.vector']
+    jvmArgs += ['--add-modules', 'jdk.incubator.vector'] 
 }
 
 task runBuildIndex(type: JavaExec) {

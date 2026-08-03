@@ -2,19 +2,21 @@
     "dataSetName": "NG5",
     "keyWordClusters": [
         [
-            "sale"
-        ],
-        [
-            "windows"
-        ],
-        [
-            "god"
+            "god",
+            "christians",
+            "jesus"
         ],
         [
             "space"
         ],
         [
+            "windows"
+        ],
+        [
             "hockey"
+        ],
+        [
+            "access"
         ]
     ]
 }

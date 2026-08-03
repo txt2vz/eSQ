@@ -1,5 +1,6 @@
 package cluster
 
+import io.jenetics.BitChromosome
 import io.jenetics.Genotype
 import io.jenetics.IntegerChromosome
 import io.jenetics.IntegerGene
@@ -109,5 +110,26 @@ class EsqQueryBuilderTest extends Specification {
         tq1.toString(Indexes.FIELD_CONTENTS) == "Intersect term0"
         tq2.toString(Indexes.FIELD_CONTENTS) == "Intersect term2" //term1 is not included  - no 1 in chromosome.
 
+    }
+
+    def "bit chromosome selects terms by the positions of ones"() {
+        given:
+        def termQueryList = [new TermQuery(new Term(Indexes.FIELD_CONTENTS, "term0")),
+                             new TermQuery(new Term(Indexes.FIELD_CONTENTS, "term1")),
+                             new TermQuery(new Term(Indexes.FIELD_CONTENTS, "term2"))]
+        def intersectTermQueryList = [new TermQuery(new Term(Indexes.FIELD_CONTENTS, "Intersect term0")),
+                                      new TermQuery(new Term(Indexes.FIELD_CONTENTS, "Intersect term1"))]
+        def orderedIntersectMap = ["term0": intersectTermQueryList]
+        def builder = new EsqQueryBuilder(termQueryList, orderedIntersectMap, EsqQueryBuilderMethod.INTERSECT, 2)
+
+        when:
+        def rootChromosome = BitChromosome.of("101")
+        def intersectChromosome = BitChromosome.of("11")
+        def builders = builder.getIntersectQueriesN(rootChromosome, intersectChromosome, 2)
+
+        then:
+        builders.length == 2
+        (builders[0].build().clauses()[0].query() as TermQuery).toString(Indexes.FIELD_CONTENTS) == "term0"
+        (builders[1].build().clauses()[0].query() as TermQuery).toString(Indexes.FIELD_CONTENTS) == "term2"
     }
 }

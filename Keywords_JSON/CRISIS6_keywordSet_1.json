@@ -2,22 +2,25 @@
     "dataSetName": "CRISIS6",
     "keyWordClusters": [
         [
-            "explosion"
+            "boston",
+            "marathon",
+            "bombing",
+            "suspect",
+            "suspects"
         ],
         [
-            "boston"
+            "hurricane"
         ],
         [
-            "#yycflood"
+            "texas",
+            "west",
+            "injured"
         ],
         [
             "flood"
         ],
         [
-            "oklahoma"
-        ],
-        [
-            "hurricane"
+            "#oklahoma"
         ]
     ]
 }

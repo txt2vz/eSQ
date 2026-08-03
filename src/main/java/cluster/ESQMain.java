@@ -23,25 +23,28 @@ import java.util.stream.IntStream;
 
 import org.apache.commons.io.FileUtils;
 
+
+
 public class ESQMain {
 
     static final double K_PENALTY = 0.04d;
     static EsqQueryBuilder esqQueryBuilder;
-    static EsqQueryBuilderMethod eSqQueryBuilderMethod = EsqQueryBuilderMethod.SINGLE;
+    static EsqQueryBuilderMethod eSqQueryBuilderMethod = EsqQueryBuilderMethod.INTERSECT;
 
     final static int popSize = 100;
-    final static int maxGen = 2000;
+    final static int maxGen = 1200;
     final static int maxWordListValue = 80;
     final static int maxK = 8;
     final static int minK = 2;
-    final static int maxIntersectListSize = 1;
+    final static int maxIntersectListSize = 2;
     final static int numberOfJobs = 2;
     final static int numberMaxFitJobs = 5;
     final static boolean expandKeywordClustersWithPython = true;
 
     static List<IndexEnum> indexList = Arrays.asList(
-            IndexEnum.CRISIS6,
+           
             IndexEnum.NG5,
+             IndexEnum.CRISIS6,
             IndexEnum.R4
 
     // IndexEnum.CRISIS3,
@@ -51,39 +54,57 @@ public class ESQMain {
     // IndexEnum.R5,
     // IndexEnum.R6
     );
+    
+    record BooleanQuerysResult(
+                    int k, 
+                    int bitCount,
+                    List<Integer> decodedRootChromosome, 
+                    List<Integer> decodedIntersectChromosome) {}
 
-    static BooleanQuery.Builder[] getBooleanQueryBuildersFromGenotype(final Genotype<IntegerGene> gt) {
+    static BooleanQuerysResult getBooleanQueryIndicesFromGenotype(final Genotype<BitGene> gt) {
 
-        int[] chrome0 = ((IntegerChromosome) gt.get(0)).toArray();
-        List<Integer> rootWordList = new ArrayList<>();
+        BitChromosome rootChromosome = (BitChromosome) gt.get(0);
+        BitChromosome intersectChromosome = (BitChromosome) gt.get(1);
 
-        for (int i = 0; i < chrome0.length; i++) {           
-            if (chrome0[i] >= 0) {
-                rootWordList.add(chrome0[i]);
+        final int bitCount =  rootChromosome.bitCount();// < maxK ? rootChromosome.bitCount() : maxK;
+        final int k = bitCount > maxK ? maxK : bitCount;
+
+        List<Integer> rootIndices = new ArrayList<>();
+        int wordCount=0;
+        for (int i = 0; i < rootChromosome.length(); i++) {
+            if (wordCount< maxK && rootChromosome.booleanValue(i)) {
+                rootIndices.add(i);
+                wordCount++;
             }
         }
-        
-        final int k = rootWordList.size();
-        if (k < 2) {
-            return null;
+
+        List<Integer> intersectIndices = new ArrayList<>();
+        for (int i = 0; i < intersectChromosome.length(); i++) {
+            if (intersectChromosome.booleanValue(i)) {
+                intersectIndices.add(i);
+            }
         }
-        BooleanQuery.Builder[] bqbArray = esqQueryBuilder.getIntersectQueriesN(rootWordList,
-                ((IntegerChromosome) gt.get(1)).toArray(), k);
-        
-        return bqbArray;
+
+        return new BooleanQuerysResult(k, bitCount, rootIndices, intersectIndices);
     }
+     
 
-    static double searchQueryFitness(final Genotype<IntegerGene> gt) {
+    static double searchQueryFitness(final Genotype<BitGene> gt) {
 
-        BooleanQuery.Builder[] bqbArray = getBooleanQueryBuildersFromGenotype(gt);
-        final int k = bqbArray.length;
-        if (k < 2 || bqbArray == null) {
+        BooleanQuerysResult querysResult = getBooleanQueryIndicesFromGenotype(gt);
+        
+        if (querysResult.k < minK) {
+            return Double.NEGATIVE_INFINITY;
+        }   
+        if (querysResult.decodedRootChromosome == null) {
             return Double.NEGATIVE_INFINITY;
         }
-
+               
+        final int overCount  = querysResult.bitCount > maxK ? querysResult.bitCount - maxK : 1;
+        BooleanQuery.Builder[] bqbArray = esqQueryBuilder.getIntersectQueriesList(querysResult.decodedRootChromosome, querysResult.decodedIntersectChromosome, querysResult.k);
         QuerySet querySet = new QuerySet(bqbArray);
         final int uniqueHits = querySet.getTotalHitsReturnedByOnlyOneQuery();
-        return uniqueHits * (1.0 - (K_PENALTY * k));
+        return uniqueHits * (1.0 - (K_PENALTY * querysResult.k * overCount));
     }
 
     public static void main(String[] args) throws Exception {
@@ -96,6 +117,7 @@ public class ESQMain {
             // confusion with old results
             FileUtils.deleteDirectory(keywordDir);
             System.out.println("Keyword directory deleted successfully!");
+            
         } catch (IOException e) {
             System.out.println("Failed to delete keyword directory: " + e.getMessage());
         }
@@ -104,50 +126,45 @@ public class ESQMain {
             Indexes.setIndex(index);
             Indexes.setImportantTermQueryList(maxWordListValue);
 
-            List<Phenotype<IntegerGene, Double>> jeneticsResultList = new ArrayList<>();
+            List<Phenotype<BitGene, Double>> jeneticsResultList = new ArrayList<>();
 
             IntStream.range(0, numberOfJobs).forEach(jobNumber -> {
 
                 double[] bestJobFitness = { Double.NEGATIVE_INFINITY };
                 QuerySet[] bestJobQuerySet = new QuerySet[1];
 
-                IntStream.range(0, numberMaxFitJobs).forEach(maxFitjob -> {
-               
+                IntStream.range(0, numberMaxFitJobs).forEach(maxFitjob -> {               
 
                     esqQueryBuilder = new EsqQueryBuilder(Indexes.termQueryList, Indexes.orderedIntersectMap,
                             eSqQueryBuilderMethod, maxIntersectListSize);
 
-                    final Factory<Genotype<IntegerGene>> gtf = Genotype.of(
-                            // IntegerChromosome.of(minK, maxK, 1), // possible values of k
-                            // -1 indicates no root word to be added to the query
-                            IntegerChromosome.of(-1, maxWordListValue, maxK), // rootword
+                    final Factory<Genotype<BitGene>> gtf = Genotype.of(
+                            BitChromosome.of(maxWordListValue,  maxK / ((double) maxWordListValue * 2)),
+                            BitChromosome.of(maxK * maxIntersectListSize, 0.5));
 
-                            // intersect word -1 indicates no word to be added to the query
-                            IntegerChromosome.of(-1, maxIntersectListSize, maxIntersectListSize * maxK));
-
-                    final Engine<IntegerGene, Double> engine = Engine
+                    final Engine<BitGene, Double> engine = Engine
                             .builder(
                                     ESQMain::searchQueryFitness, gtf)
                             .populationSize(popSize)
                             .selector(new TournamentSelector<>(3))
                             .alterers(                                   
                                     new SinglePointCrossover<>(0.2),
-                                    new Mutator<>(0.2))
+                                    new Mutator<>(0.3))
                             .build();
 
                     final EvolutionStatistics<Double, ?> statistics = EvolutionStatistics.ofNumber();
                     AtomicReference<Double> fitness = new AtomicReference<>((double) 0);
 
-                    final Phenotype<IntegerGene, Double> jeneticsResult =
+                    final Phenotype<BitGene, Double> jeneticsResult =
 
                             engine.stream()
                                     .limit(maxGen)
                                     .peek(ind -> {
-                                        Genotype<IntegerGene> g = ind.bestPhenotype().genotype();
-                                        final int k0 = (g.get(0)).get(0).allele();
+                                        Genotype<BitGene> g = ind.bestPhenotype().genotype();
                                         fitness.set(ind.bestPhenotype().fitness());
-                                        BooleanQuery.Builder[] arrayOfQueryBuilders = getBooleanQueryBuildersFromGenotype(g);
-                                        final int kForBestIndividual = arrayOfQueryBuilders.length;
+                                        BooleanQuerysResult querysResult = getBooleanQueryIndicesFromGenotype(g);
+                                        BooleanQuery.Builder[] arrayOfQueryBuilders = esqQueryBuilder.getIntersectQueriesList(querysResult.decodedRootChromosome, querysResult.decodedIntersectChromosome, querysResult.k);
+                                        final int kForBestIndividual = arrayOfQueryBuilders == null ? 0 : arrayOfQueryBuilders.length;
 
                                         if (ind.generation() % 100 == 0) {
                                             System.out.println("Gen: " + ind.generation() + " Index: " + index.name()
@@ -158,8 +175,10 @@ public class ESQMain {
                                     .collect(toBestPhenotype());
 
                     jeneticsResultList.add(jeneticsResult);
-                    Genotype<IntegerGene> genotype = jeneticsResult.genotype();                  
-                    BooleanQuery.Builder[] arrayOfQueryBuilders = getBooleanQueryBuildersFromGenotype(genotype);                
+                    Genotype<BitGene> genotype = jeneticsResult.genotype();      
+
+                    BooleanQuerysResult querysResult = getBooleanQueryIndicesFromGenotype(genotype);          
+                    BooleanQuery.Builder[] arrayOfQueryBuilders = esqQueryBuilder.getIntersectQueriesList(querysResult.decodedRootChromosome, querysResult.decodedIntersectChromosome, querysResult.k);
                     QuerySet querySet = new QuerySet(arrayOfQueryBuilders);
                     querySet.printQueryMap();
 
