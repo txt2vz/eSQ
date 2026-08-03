@@ -29,7 +29,7 @@ public class ESQMain {
     static EsqQueryBuilder esqQueryBuilder;
     static EsqQueryBuilderMethod eSqQueryBuilderMethod = EsqQueryBuilderMethod.INTERSECT;
 
-    final static int popSize = 100;
+    final static int popSize = 80;
     final static int maxGen = 1200;
     final static int maxWordListValue = 80;
     final static int maxK = 8;
@@ -55,8 +55,9 @@ public class ESQMain {
     static double searchQueryFitness(final Genotype<IntegerGene> gt) {
 
         final int k = (gt.get(0)).get(0).allele();
-        BooleanQuery.Builder[] bqbArray;
-        bqbArray = esqQueryBuilder.buildQueries(gt, k);
+        BooleanQuery.Builder[] bqbArray = esqQueryBuilder.getIntersectQueries(((IntegerChromosome) gt.get(1)).toArray(),
+                ((IntegerChromosome) gt.get(2)).toArray(), k);
+
         QuerySet querySet = new QuerySet(bqbArray);
         final int uniqueHits = querySet.getTotalHitsReturnedByOnlyOneQuery();
         return uniqueHits * (1.0 - (K_PENALTY * k));
@@ -107,9 +108,9 @@ public class ESQMain {
                             .alterers(
                                     PartialAlterer.of(new MeanAlterer<IntegerGene, Double>(0.1), 0),
                                     PartialAlterer.of(new GaussianMutator<IntegerGene, Double>(0.3), 0),
-                                    PartialAlterer.of(new SinglePointCrossover<IntegerGene, Double>(0.3), 1),
+                                    PartialAlterer.of(new SinglePointCrossover<IntegerGene, Double>(0.2), 1),
                                     PartialAlterer.of(new SinglePointCrossover<IntegerGene, Double>(0.3), 2),
-                                    new Mutator<>(0.1))
+                                    new Mutator<>(0.2))
                             .build();
 
                     final EvolutionStatistics<Double, ?> statistics = EvolutionStatistics.ofNumber();
@@ -138,7 +139,11 @@ public class ESQMain {
                     final int k = (genotype.get(0)).get(0).allele();
                     BooleanQuery.Builder[] arrayOfQueryBuilders;
 
-                    arrayOfQueryBuilders = esqQueryBuilder.buildQueries(genotype, k);
+                    arrayOfQueryBuilders = esqQueryBuilder.getIntersectQueries(
+                            ((IntegerChromosome) genotype.get(1)).toArray(),
+                            ((IntegerChromosome) genotype.get(2)).toArray(), k);
+
+                    // esqQueryBuilder.buildQueries(genotype, k);
 
                     QuerySet querySet = new QuerySet(arrayOfQueryBuilders);
                     querySet.printQueryMap();
