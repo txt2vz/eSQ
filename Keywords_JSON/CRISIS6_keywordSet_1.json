@@ -4,23 +4,23 @@
         [
             "boston",
             "marathon",
-            "bombing",
-            "suspect",
-            "suspects"
+            "suspect"
         ],
         [
-            "hurricane"
+            "hurricane",
+            "sandy"
         ],
         [
-            "texas",
-            "west",
-            "injured"
+            "explosion"
         ],
         [
             "flood"
         ],
         [
-            "#oklahoma"
+            "tornado"
+        ],
+        [
+            "#yycflood"
         ]
     ]
 }

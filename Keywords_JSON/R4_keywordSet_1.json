@@ -2,25 +2,18 @@
     "dataSetName": "R4",
     "keyWordClusters": [
         [
-            "tonnes",
-            "soviet",
-            "grain",
-            "wheat"
+            "vs",
+            "shr"
         ],
         [
-            "bank",
-            "stg",
-            "banks",
-            "currency",
-            "rates",
-            "rate"
+            "wheat",
+            "agriculture"
         ],
         [
-            "shr",
-            "profit"
+            "bank"
         ],
         [
-            "barrels"
+            "oil"
         ]
     ]
 }

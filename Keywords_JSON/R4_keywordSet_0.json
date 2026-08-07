@@ -3,24 +3,18 @@
     "keyWordClusters": [
         [
             "tonnes",
-            "soviet",
-            "grain",
-            "wheat"
+            "wheat",
+            "grain"
         ],
         [
             "money",
-            "central"
+            "bank"
         ],
         [
-            "cts",
-            "net",
-            "profit"
+            "oil"
         ],
         [
-            "saudi"
-        ],
-        [
-            "exports"
+            "cts"
         ]
     ]
 }

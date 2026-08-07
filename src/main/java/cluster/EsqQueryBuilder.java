@@ -65,7 +65,8 @@ public class EsqQueryBuilder {
 
             Set<Integer> intersectAlleles = new HashSet<>();
             int startIndex = i * MAX_INTERSECT_LIST_SIZE;
-            for (int j = startIndex; j < intersectChromosome.size(); j++) {
+
+            for (int j = startIndex; j < intersectChromosome.size()  && j < i + MAX_INTERSECT_LIST_SIZE; j++) {
                 final int intersectAllele = intersectChromosome.get(j);
                 if (intersectAllele >= 0 && intersectTermQueryList != null && intersectAlleles.add(intersectAllele)
                         && intersectAllele < intersectTermQueryList.size()) {

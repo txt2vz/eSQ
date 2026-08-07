@@ -31,8 +31,8 @@ public class ESQMain {
     static EsqQueryBuilder esqQueryBuilder;
     static EsqQueryBuilderMethod eSqQueryBuilderMethod = EsqQueryBuilderMethod.INTERSECT;
 
-    final static int popSize = 100;
-    final static int maxGen = 1200;
+    final static int popSize = 400;
+    final static int maxGen = 1500;
     final static int maxWordListValue = 80;
     final static int maxK = 8;
     final static int minK = 2;
@@ -44,7 +44,7 @@ public class ESQMain {
     static List<IndexEnum> indexList = Arrays.asList(
            
             IndexEnum.NG5,
-             IndexEnum.CRISIS6,
+            IndexEnum.CRISIS6,
             IndexEnum.R4
 
     // IndexEnum.CRISIS3,
@@ -56,8 +56,7 @@ public class ESQMain {
     );
     
     record BooleanQuerysResult(
-                    int k, 
-                    int bitCount,
+                    int k,
                     List<Integer> decodedRootChromosome, 
                     List<Integer> decodedIntersectChromosome) {}
 
@@ -79,13 +78,14 @@ public class ESQMain {
         }
 
         List<Integer> intersectIndices = new ArrayList<>();
-        for (int i = 0; i < intersectChromosome.length(); i++) {
+        int clusterIndex = 0;
+        for (int i = 0; i < intersectChromosome.length() && i < (k * maxIntersectListSize); i++) {
             if (intersectChromosome.booleanValue(i)) {
-                intersectIndices.add(i);
+                intersectIndices.add(i % (maxIntersectListSize + 1)   );
             }
         }
 
-        return new BooleanQuerysResult(k, bitCount, rootIndices, intersectIndices);
+        return new BooleanQuerysResult(k, rootIndices, intersectIndices);
     }
      
 
@@ -100,11 +100,16 @@ public class ESQMain {
             return Double.NEGATIVE_INFINITY;
         }
                
-        final int overCount  = querysResult.bitCount > maxK ? querysResult.bitCount - maxK : 1;
+        final int overCount  = querysResult.k > maxK ? querysResult.k - maxK : 0;
+
+        if (overCount > maxK){//  (maxK * 1.1)) {
+            return 0.0d;
+        }
+
         BooleanQuery.Builder[] bqbArray = esqQueryBuilder.getIntersectQueriesList(querysResult.decodedRootChromosome, querysResult.decodedIntersectChromosome, querysResult.k);
         QuerySet querySet = new QuerySet(bqbArray);
         final int uniqueHits = querySet.getTotalHitsReturnedByOnlyOneQuery();
-        return uniqueHits * (1.0 - (K_PENALTY * querysResult.k * overCount));
+        return uniqueHits * (1.0 - (K_PENALTY * querysResult.k)) ;// - overCount;
     }
 
     public static void main(String[] args) throws Exception {
@@ -121,6 +126,8 @@ public class ESQMain {
         } catch (IOException e) {
             System.out.println("Failed to delete keyword directory: " + e.getMessage());
         }
+
+        final double rootChromosomeProbability = (double) maxK / (double) (maxWordListValue * 2) ;
 
         for (IndexEnum index : indexList) {
             Indexes.setIndex(index);
@@ -139,7 +146,7 @@ public class ESQMain {
                             eSqQueryBuilderMethod, maxIntersectListSize);
 
                     final Factory<Genotype<BitGene>> gtf = Genotype.of(
-                            BitChromosome.of(maxWordListValue,  maxK / ((double) maxWordListValue * 2)),
+                            BitChromosome.of(maxWordListValue, rootChromosomeProbability),  //(double) maxK / ((double) maxWordListValue * 2)),
                             BitChromosome.of(maxK * maxIntersectListSize, 0.5));
 
                     final Engine<BitGene, Double> engine = Engine
@@ -148,8 +155,8 @@ public class ESQMain {
                             .populationSize(popSize)
                             .selector(new TournamentSelector<>(3))
                             .alterers(                                   
-                                    new SinglePointCrossover<>(0.2),
-                                    new Mutator<>(0.3))
+                                    new SinglePointCrossover<>(0.3),
+                                    new Mutator<>(0.1))
                             .build();
 
                     final EvolutionStatistics<Double, ?> statistics = EvolutionStatistics.ofNumber();
