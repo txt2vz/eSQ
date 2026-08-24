@@ -1,0 +1,27 @@
+{
+    "dataSetName": "CRISIS3",
+    "keyWordClusters": [
+        [
+            "prayforboston",
+            "world"
+        ],
+        [
+            "boston",
+            "marathon",
+            "explosion"
+        ],
+        [
+            "colorado",
+            "wildfire",
+            "fires"
+        ],
+        [
+            "highparkfire"
+        ],
+        [
+            "bigwet",
+            "tornado",
+            "brisbane"
+        ]
+    ]
+}

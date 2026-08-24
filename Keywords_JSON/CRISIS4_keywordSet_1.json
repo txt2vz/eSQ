@@ -1,0 +1,31 @@
+{
+    "dataSetName": "CRISIS4",
+    "keyWordClusters": [
+        [
+            "colorado",
+            "springs",
+            "wildfire"
+        ],
+        [
+            "boston",
+            "explosion",
+            "explosions"
+        ],
+        [
+            "bigwet",
+            "qpsmedia",
+            "brisbane"
+        ],
+        [
+            "lax",
+            "terminal",
+            "tsa"
+        ],
+        [
+            "prayforboston"
+        ],
+        [
+            "highparkfire"
+        ]
+    ]
+}

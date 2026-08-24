@@ -25,12 +25,12 @@ import org.apache.commons.io.FileUtils;
 
 public class ESQMain {
 
-    static final double K_PENALTY = 0.04d;
+    static final double K_PENALTY = 0.03d;
     static EsqQueryBuilder esqQueryBuilder;
     static EsqQueryBuilderMethod eSqQueryBuilderMethod = EsqQueryBuilderMethod.INTERSECT;
 
-    final static int popSize = 350;
-    final static int maxGen = 1500;
+    final static int popSize = 100;
+    final static int maxGen = 1200;
     final static int maxWordListValue = 80;
     final static int maxK = 8;
     final static int minK = 2;
@@ -44,14 +44,14 @@ public class ESQMain {
            
             IndexEnum.NG5,
             IndexEnum.CRISIS6,
-            IndexEnum.R4
+            IndexEnum.R4,
 
-    // IndexEnum.CRISIS3,
-    // IndexEnum.CRISIS4,
-    // IndexEnum.NG3,
-    // IndexEnum.NG6,
-    // IndexEnum.R5,
-    // IndexEnum.R6
+     IndexEnum.CRISIS3,
+     IndexEnum.CRISIS4,
+     IndexEnum.NG3,
+     IndexEnum.NG6,
+     IndexEnum.R5,
+     IndexEnum.R6
     );
     
     record BooleanQuerysResult(
@@ -62,32 +62,33 @@ public class ESQMain {
 
     static BooleanQuerysResult decodeRootIndicesFromGenotype(final Genotype<BitGene> gt) {
 
-        BitChromosome rootChromosome = (BitChromosome) gt.get(0);
+        BitChromosome kChromosome = (BitChromosome) gt.get(0);
+        BitChromosome rootChromosome = (BitChromosome) gt.get(1);
+        BitChromosome intersectChromosome = (BitChromosome) gt.get(2);
 
-        final int bitCount =  rootChromosome.bitCount();
-        final int k = bitCount > maxK ? maxK : bitCount;
+        final int bitCount =  kChromosome.bitCount();
+        final int k = bitCount + 2;
+        assert k >= 2 && k <= 8;
+                //bitCount > maxK ? maxK : bitCount;
 
         int[] rootOnesIndicesArray = rootChromosome.ones().toArray();
-        return new BooleanQuerysResult(k, rootOnesIndicesArray, (BitChromosome) gt.get(1));
+        return new BooleanQuerysResult(k, rootOnesIndicesArray, intersectChromosome);
     }
      
 
     static double searchQueryFitness(final Genotype<BitGene> gt) {
 
         BooleanQuerysResult querysResult = decodeRootIndicesFromGenotype(gt);
-        
-        if (querysResult.k < minK) {
-            return Double.NEGATIVE_INFINITY;
-        }   
-        if (querysResult.rootOnesIndicesArray == null) {
+
+        if (querysResult.rootOnesIndicesArray.length < querysResult.k) {
             return Double.NEGATIVE_INFINITY;
         }
                
-        final int overCount  = querysResult.rootOnesIndicesArray.length > maxK ? querysResult.rootOnesIndicesArray.length - maxK : 0;
+       // final int overCount  = querysResult.rootOnesIndicesArray.length > maxK ? querysResult.rootOnesIndicesArray.length - maxK : 0;
 
-        if (overCount > maxK){//  (maxK * 1.1)) {
-            return 0.0d;
-        }
+      //  if (overCount > maxK){//  (maxK * 1.1)) {
+      //      return 0.0d;
+       // }
 
         BooleanQuery.Builder[] bqbArray = esqQueryBuilder.getIntersectExpandedQueries(querysResult.rootOnesIndicesArray, querysResult.intersectChromosome, querysResult.k);
         QuerySet querySet = new QuerySet(bqbArray);
@@ -129,8 +130,9 @@ public class ESQMain {
                             eSqQueryBuilderMethod, maxIntersectListSize, maxQuerySize);
 
                     final Factory<Genotype<BitGene>> gtf = Genotype.of(
+                            BitChromosome.of(6, 0.5),
                             BitChromosome.of(maxWordListValue, rootChromosomeProbability),  //(double) maxK / ((double) maxWordListValue * 2)),
-                            BitChromosome.of(maxK * maxIntersectListSize, 0.5));
+                            BitChromosome.of((maxK -2) * maxIntersectListSize, 0.5));
 
                     final Engine<BitGene, Double> engine = Engine
                             .builder(

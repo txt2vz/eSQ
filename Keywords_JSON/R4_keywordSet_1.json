@@ -2,18 +2,24 @@
     "dataSetName": "R4",
     "keyWordClusters": [
         [
+            "tonnes",
+            "grain",
+            "wheat"
+        ],
+        [
             "vs",
-            "shr"
+            "shr",
+            "profit"
         ],
         [
-            "wheat",
-            "agriculture"
+            "bank",
+            "money",
+            "currency"
         ],
         [
-            "bank"
-        ],
-        [
-            "oil"
+            "crude",
+            "barrel",
+            "barrels"
         ]
     ]
 }

@@ -3,26 +3,28 @@
     "keyWordClusters": [
         [
             "boston",
-            "suspect",
-            "marathon"
+            "bombing",
+            "bomb"
         ],
         [
             "hurricane"
         ],
         [
-            "explosion"
+            "explosion",
+            "plant",
+            "tx"
         ],
         [
-            "flood"
+            "flood",
+            "queensland",
+            "river"
         ],
         [
             "oklahoma"
         ],
         [
-            "#yycflood"
-        ],
-        [
-            "#prayforboston"
+            "#yycflood",
+            "#yyc"
         ]
     ]
 }

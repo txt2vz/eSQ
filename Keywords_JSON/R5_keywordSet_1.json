@@ -1,0 +1,23 @@
+{
+    "dataSetName": "R5",
+    "keyWordClusters": [
+        [
+            "coffee",
+            "ico"
+        ],
+        [
+            "sugar",
+            "ec"
+        ],
+        [
+            "bank",
+            "banks",
+            "rates"
+        ],
+        [
+            "oil",
+            "bpd",
+            "crude"
+        ]
+    ]
+}

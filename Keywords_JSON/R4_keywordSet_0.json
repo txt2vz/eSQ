@@ -3,18 +3,23 @@
     "keyWordClusters": [
         [
             "tonnes",
-            "wheat",
-            "grain"
+            "grain",
+            "wheat"
         ],
         [
+            "vs",
+            "revs",
+            "profit"
+        ],
+        [
+            "bank",
             "money",
-            "bank"
+            "currency"
         ],
         [
-            "oil"
-        ],
-        [
-            "cts"
+            "crude",
+            "barrel",
+            "barrels"
         ]
     ]
 }

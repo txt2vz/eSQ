@@ -1,0 +1,20 @@
+{
+    "dataSetName": "NG3",
+    "keyWordClusters": [
+        [
+            "god",
+            "bible",
+            "jesus"
+        ],
+        [
+            "space",
+            "nasa",
+            "moon"
+        ],
+        [
+            "hockey",
+            "play",
+            "nhl"
+        ]
+    ]
+}

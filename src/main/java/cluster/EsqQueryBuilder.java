@@ -12,27 +12,28 @@ import java.util.Set;
 
 public class EsqQueryBuilder {
 
-    int MAX_INTERSECT_LIST_SIZE = 5;
-    int MAX_QUERY_SIZE = 3;
+    final int MAX_INTERSECT_LIST_SIZE ;
+    final int MAX_QUERY_SIZE;
 
     private final List<TermQuery> tql;
     private final Map<String, List<TermQuery>> orderedIntersectMap;
-    private final BooleanClause.Occur booleanClauseOccur;
+    private final BooleanClause.Occur booleanClauseOccur = BooleanClause.Occur.SHOULD;
     private final EsqQueryBuilderMethod builderMethod;
 
 
-    public EsqQueryBuilder(List<TermQuery> termQueryList, Map<String, List<TermQuery>> orderedIntersectMap,
-            EsqQueryBuilderMethod eSQbm) {
-        this(termQueryList, orderedIntersectMap, eSQbm, 5, 3);
-    }
+//    public EsqQueryBuilder(List<TermQuery> termQueryList, Map<String, List<TermQuery>> orderedIntersectMap,
+//            EsqQueryBuilderMethod eSQbm,) {
+//        this(termQueryList, orderedIntersectMap, eSQbm, 5, 3);
+//    }
 
     public EsqQueryBuilder(List<TermQuery> termQueryList, Map<String, List<TermQuery>> orderedIntersectMap,
             EsqQueryBuilderMethod eSQbm, int maxIntersectListSize, int maxQuerySize) {
         this.tql = termQueryList;
-        this.booleanClauseOccur = BooleanClause.Occur.SHOULD;
+      //  this.booleanClauseOccur = BooleanClause.Occur.SHOULD;
         this.orderedIntersectMap = orderedIntersectMap;
         this.builderMethod = eSQbm;
         this.MAX_INTERSECT_LIST_SIZE = maxIntersectListSize;
+        this.MAX_QUERY_SIZE = maxQuerySize;
     }
 
     public BooleanQuery.Builder[] getSingleWordQueries(int[] chromosome, final int k) {
@@ -52,6 +53,7 @@ public class EsqQueryBuilder {
                                                               final int k) {
         BooleanQuery.Builder[] arrayOfBuilders = new BooleanQuery.Builder[k];
 
+        //just search for the first k root words, ignore others
         for (int i = 0; i < k; i++) {
             final int rootAllele = rootOnesIndicesArray[i];
 
@@ -62,18 +64,23 @@ public class EsqQueryBuilder {
             String rootWord = tql.get(rootAllele).getTerm().text();
             List<TermQuery> intersectTermQueryList = orderedIntersectMap.get(rootWord);
 
-            Set<Integer> intersectAlleles = new HashSet<>();
-            int startIndex = i * MAX_INTERSECT_LIST_SIZE;
+     //       Set<Integer> intersectAlleles = new HashSet<>();
 
+            //once we have the rootWord we use the intersectChromosome to determine if an intersecting word is to be added or not
+            //the chromosome is divided into chunks of size MAX_INTERSECT_LIST_SIZE.  We only use the first k chunks - the rest of the chromosome is discarded
+            //
+            int startIndex = i * MAX_INTERSECT_LIST_SIZE;
             int wordsInQuery = 1;
-            for (int j = startIndex; j < intersectChromosome.length()  && j < i + MAX_INTERSECT_LIST_SIZE; j++) {
-                final int intersectAllele =   intersectChromosome.booleanValue(j) ? j : -1; ;
-                if (intersectAllele >= 0 && intersectTermQueryList != null && intersectAlleles.add(intersectAllele)
+            int z = 0;
+            for (int j = startIndex; j < startIndex + MAX_INTERSECT_LIST_SIZE && j < intersectChromosome.length(); j++) {
+                final int intersectAllele = intersectChromosome.booleanValue(j) ? z : -1; ;
+                if (intersectAllele >= 0 && intersectTermQueryList != null
                         && intersectAllele < intersectTermQueryList.size() && wordsInQuery < MAX_QUERY_SIZE) {
 
                     arrayOfBuilders[i].add(intersectTermQueryList.get(intersectAllele), booleanClauseOccur);
                     wordsInQuery++;
                 }
+                z++;
             }
         }
         return arrayOfBuilders;

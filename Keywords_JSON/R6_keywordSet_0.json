@@ -1,0 +1,24 @@
+{
+    "dataSetName": "R6",
+    "keyWordClusters": [
+        [
+            "tonnes",
+            "wheat"
+        ],
+        [
+            "bank",
+            "money",
+            "currency"
+        ],
+        [
+            "cts",
+            "net",
+            "loss"
+        ],
+        [
+            "oil",
+            "bpd",
+            "opec"
+        ]
+    ]
+}

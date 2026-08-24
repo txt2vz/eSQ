@@ -1,0 +1,635 @@
+NG3 Fitness: 616.98 0.5 v: 0.8764401014184716  h: 0.8821573541959841  c: 0.8707964783608887  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  242  god truth faith 
+Query: 1 :  211  hockey league teams 
+Query: 2 :  225  space launch shuttle 
+
+NG3 Fitness: 616.98 0.5 v: 0.8764388824749232  h: 0.8821553361182906  c: 0.8707960382031645  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  242  god faith truth 
+Query: 1 :  211  hockey teams league 
+Query: 2 :  225  space shuttle launch 
+
+NG3 Fitness: 614.25 0.5 v: 0.8560742401089311  h: 0.8645999391322184  c: 0.8477150407064524  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  240  god faith truth 
+Query: 1 :  218  game league wings 
+Query: 2 :  217  space launch shuttle 
+
+NG3 Fitness: 616.98 0.5 v: 0.8764388824749232  h: 0.8821553361182906  c: 0.8707960382031645  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  242  god faith truth 
+Query: 1 :  211  hockey league teams 
+Query: 2 :  225  space launch shuttle 
+
+NG3 Fitness: 597.52 0.5 v: 0.7754801071399077  h: 0.844648788490422  c: 0.716782458873499  kPenalty 0.03: intersectRation: 0.5  clusterCountError 2
+Query: 0 :  166  hockey league teams 
+Query: 1 :  238  god faith truth 
+Query: 2 :  60  toronto 
+Query: 3 :  215  space shuttle launch 
+
+NG3 Fitness: 616.98 0.5 v: 0.8764401014184716  h: 0.8821573541959841  c: 0.8707964783608887  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  242  god faith truth 
+Query: 1 :  211  hockey league teams 
+Query: 2 :  225  space shuttle launch 
+
+NG3 Fitness: 616.98 0.5 v: 0.8764420669286875  h: 0.8821426960049886  c: 0.8708146425968443  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  211  hockey teams league 
+Query: 1 :  242  god truth faith 
+Query: 2 :  225  space launch shuttle 
+
+NG3 Fitness: 616.98 0.5 v: 0.8764388824749232  h: 0.8821553361182906  c: 0.8707960382031645  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  242  god faith truth 
+Query: 1 :  211  hockey league teams 
+Query: 2 :  225  space launch shuttle 
+
+NG3 Fitness: 616.98 0.5 v: 0.8764420669286875  h: 0.8821426960049886  c: 0.8708146425968443  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  211  hockey teams league 
+Query: 1 :  242  god faith truth 
+Query: 2 :  225  space launch shuttle 
+
+NG3 Fitness: 616.98 0.5 v: 0.8764388824749232  h: 0.8821553361182906  c: 0.8707960382031645  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  242  god faith truth 
+Query: 1 :  211  hockey teams league 
+Query: 2 :  225  space launch shuttle 
+
+NG5 Fitness: 1017.4499999999999 0.5 v: 0.7162820738882064  h: 0.7182105056189785  c: 0.7143639703003729  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  195  sale 
+Query: 1 :  284  windows files dos 
+Query: 2 :  221  team nhl season 
+Query: 3 :  195  space moon 
+Query: 4 :  302  people truth christians 
+
+NG5 Fitness: 1052.3 0.5 v: 0.7742595798321336  h: 0.7768219374845682  c: 0.7717140705477762  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  253  space moon nasa 
+Query: 1 :  193  sale 
+Query: 2 :  306  windows files dos 
+Query: 3 :  244  team nhl season 
+Query: 4 :  242  god truth faith 
+
+NG5 Fitness: 972.4 0.5 v: 0.6781808409326581  h: 0.6297513626513266  c: 0.7346795642558952  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  267  space moon nasa 
+Query: 1 :  339  windows files dos 
+Query: 2 :  251  team season nhl 
+Query: 3 :  248  god truth faith 
+
+NG5 Fitness: 1052.3 0.5 v: 0.7742420694604418  h: 0.7767901831296691  c: 0.7717106183453273  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  253  space nasa moon 
+Query: 1 :  193  sale 
+Query: 2 :  244  team season nhl 
+Query: 3 :  306  windows dos files 
+Query: 4 :  242  god faith truth 
+
+NG5 Fitness: 1026.8 0.5 v: 0.7799334382119382  h: 0.7826596804146707  c: 0.7772261227465814  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  261  space moon nasa 
+Query: 1 :  196  sale 
+Query: 2 :  306  windows files dos 
+Query: 3 :  250  team nhl season 
+Query: 4 :  195  christians truth bible 
+
+NG5 Fitness: 1052.3 0.5 v: 0.7742458279257011  h: 0.776794248906623  c: 0.7717140734247422  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  253  space moon nasa 
+Query: 1 :  193  sale 
+Query: 2 :  306  windows dos files 
+Query: 3 :  244  team nhl season 
+Query: 4 :  242  god truth faith 
+
+NG5 Fitness: 1052.3 0.5 v: 0.7742595798321336  h: 0.7768219374845682  c: 0.7717140705477762  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  253  space moon nasa 
+Query: 1 :  193  sale 
+Query: 2 :  306  windows files dos 
+Query: 3 :  244  team season nhl 
+Query: 4 :  242  god truth faith 
+
+NG5 Fitness: 972.4 0.5 v: 0.6780752557336746  h: 0.6296055635930449  c: 0.734630186358502  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  267  space nasa moon 
+Query: 1 :  251  team nhl season 
+Query: 2 :  339  windows files dos 
+Query: 3 :  248  god faith truth 
+
+NG5 Fitness: 940.1 0.5 v: 0.7047757111419685  h: 0.7478331142063478  c: 0.6664065422090242  kPenalty 0.03: intersectRation: 0.5  clusterCountError 3
+Query: 0 :  142  jesus christ 
+Query: 1 :  241  space moon nasa 
+Query: 2 :  179  sale 
+Query: 3 :  230  team season nhl 
+Query: 4 :  291  windows files dos 
+Query: 5 :  67  state 
+Query: 6 :  40  truth 
+
+NG5 Fitness: 1052.3 0.5 v: 0.7742458279257011  h: 0.776794248906623  c: 0.7717140734247422  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  253  space nasa moon 
+Query: 1 :  193  sale 
+Query: 2 :  306  windows files dos 
+Query: 3 :  244  team nhl season 
+Query: 4 :  242  god truth faith 
+
+NG3 Fitness: 616.98 0.5 v: 0.8730817272404663  h: 0.8787216644500399  c: 0.8675137264235813  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  225  space shuttle launch 
+Query: 1 :  211  hockey league teams 
+Query: 2 :  242  god faith truth 
+
+CRISIS3 Fitness: 893.35 0.5 v: 0.6492682754696533  h: 0.7822443818639641  c: 0.554933447540256  kPenalty 0.03: intersectRation: 0.5  clusterCountError 3
+Query: 0 :  316  bigwet coast qpsmedia 
+Query: 1 :  138  prayforboston world 
+Query: 2 :  255  colorado wildfires springs 
+Query: 3 :  133  highparkfire 
+Query: 4 :  209  boston explosion marathon 
+
+CRISIS3 Fitness: 879.2700000000001 0.5 v: 0.6189122806036661  h: 0.8092032006465124  c: 0.5010792840266991  kPenalty 0.03: intersectRation: 0.5  clusterCountError 5
+Query: 0 :  32  floods 
+Query: 1 :  136  prayforboston world 
+Query: 2 :  297  bigwet qpsmedia coast 
+Query: 3 :  133  highparkfire 
+Query: 4 :  255  colorado springs wildfires 
+Query: 5 :  209  boston marathon explosion 
+Query: 6 :  51  qldfloods 
+
+CRISIS3 Fitness: 867.4200000000001 0.5 v: 0.6201984262825886  h: 0.8093548953063932  c: 0.5027089828966042  kPenalty 0.03: intersectRation: 0.5  clusterCountError 5
+Query: 0 :  281  bigwet qpsmedia coast 
+Query: 1 :  137  prayforboston world 
+Query: 2 :  133  highparkfire 
+Query: 3 :  255  colorado wildfires springs 
+Query: 4 :  51  qldfloods 
+Query: 5 :  209  boston marathon explosion 
+Query: 6 :  32  qld 
+
+CRISIS3 Fitness: 893.35 0.5 v: 0.6517900808258175  h: 0.7851470532588548  c: 0.5571571239638812  kPenalty 0.03: intersectRation: 0.5  clusterCountError 3
+Query: 0 :  316  bigwet qpsmedia coast 
+Query: 1 :  138  prayforboston world 
+Query: 2 :  133  highparkfire 
+Query: 3 :  255  colorado wildfires springs 
+Query: 4 :  209  boston marathon explosion 
+
+CRISIS3 Fitness: 889.7 0.5 v: 0.6229878218447302  h: 0.7850961107003909  c: 0.5163672341188935  kPenalty 0.03: intersectRation: 0.5  clusterCountError 4
+Query: 0 :  299  bigwet qpsmedia coast 
+Query: 1 :  137  prayforboston world 
+Query: 2 :  255  colorado springs wildfires 
+Query: 3 :  133  highparkfire 
+Query: 4 :  209  boston explosion marathon 
+Query: 5 :  52  qldfloods 
+
+CRISIS3 Fitness: 893.35 0.5 v: 0.651559473613257  h: 0.7850949123026922  c: 0.5568464260340685  kPenalty 0.03: intersectRation: 0.5  clusterCountError 3
+Query: 0 :  138  prayforboston world 
+Query: 1 :  316  bigwet coast qpsmedia 
+Query: 2 :  133  highparkfire 
+Query: 3 :  255  colorado springs wildfires 
+Query: 4 :  209  boston explosion marathon 
+
+CRISIS3 Fitness: 893.35 0.5 v: 0.6492682754696533  h: 0.7822443818639641  c: 0.554933447540256  kPenalty 0.03: intersectRation: 0.5  clusterCountError 3
+Query: 0 :  138  prayforboston world 
+Query: 1 :  316  bigwet coast qpsmedia 
+Query: 2 :  255  colorado wildfires springs 
+Query: 3 :  133  highparkfire 
+Query: 4 :  209  boston marathon explosion 
+
+CRISIS3 Fitness: 886.4200000000001 0.5 v: 0.6417798754849211  h: 0.8052782755494943  c: 0.5334680369810525  kPenalty 0.03: intersectRation: 0.5  clusterCountError 4
+Query: 0 :  314  bigwet coast qpsmedia 
+Query: 1 :  33  floods 
+Query: 2 :  137  prayforboston world 
+Query: 3 :  255  colorado springs wildfires 
+Query: 4 :  133  highparkfire 
+Query: 5 :  209  boston marathon explosion 
+
+CRISIS3 Fitness: 886.4200000000001 0.5 v: 0.6402328101132823  h: 0.8035476891693428  c: 0.5320896805852844  kPenalty 0.03: intersectRation: 0.5  clusterCountError 4
+Query: 0 :  33  floods 
+Query: 1 :  314  bigwet qpsmedia coast 
+Query: 2 :  137  prayforboston world 
+Query: 3 :  255  colorado springs wildfires 
+Query: 4 :  133  highparkfire 
+Query: 5 :  209  boston marathon explosion 
+
+CRISIS3 Fitness: 893.35 0.5 v: 0.6516858996706776  h: 0.7851601187018963  c: 0.5569983151342159  kPenalty 0.03: intersectRation: 0.5  clusterCountError 3
+Query: 0 :  316  bigwet qpsmedia coast 
+Query: 1 :  138  prayforboston world 
+Query: 2 :  133  highparkfire 
+Query: 3 :  255  colorado wildfires springs 
+Query: 4 :  209  boston marathon explosion 
+
+R4 Fitness: 519.2 0.5 v: 0.7837276880620688  h: 0.783042126035907  c: 0.7844144515743902  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  135  wheat agriculture 
+Query: 1 :  170  cts shr 
+Query: 2 :  135  money bank 
+Query: 3 :  150  oil ecuador 
+
+R4 Fitness: 513.04 0.5 v: 0.7806690779218084  h: 0.7802855983170531  c: 0.7810529346421112  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  136  wheat agriculture soviet 
+Query: 1 :  135  bank money central 
+Query: 2 :  169  cts revs shr 
+Query: 3 :  143  oil ecuador bpd 
+
+R4 Fitness: 516.5600000000001 0.5 v: 0.7821853685476022  h: 0.781764040286828  c: 0.7826071511992619  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  145  oil bpd 
+Query: 1 :  138  wheat agriculture soviet 
+Query: 2 :  170  cts shr revs 
+Query: 3 :  134  bank money 
+
+R4 Fitness: 519.2 0.5 v: 0.7837677557731125  h: 0.7830769381260322  c: 0.784459793352421  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  135  wheat agriculture 
+Query: 1 :  170  cts shr 
+Query: 2 :  135  money bank 
+Query: 3 :  150  oil ecuador 
+
+R4 Fitness: 513.92 0.5 v: 0.8006509582430442  h: 0.797694997935621  c: 0.8036289074069984  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  134  wheat agriculture 
+Query: 1 :  145  vs revs 
+Query: 2 :  136  money bank 
+Query: 3 :  169  oil ecuador 
+
+R4 Fitness: 519.2 0.5 v: 0.7837901750501957  h: 0.7831261632359923  c: 0.7844553138497454  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  135  wheat agriculture 
+Query: 1 :  170  cts shr 
+Query: 2 :  135  money bank 
+Query: 3 :  150  oil ecuador 
+
+R4 Fitness: 516.5600000000001 0.5 v: 0.7822168000538082  h: 0.7818282548301039  c: 0.7826057316602087  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  145  oil bpd 
+Query: 1 :  170  cts revs shr 
+Query: 2 :  138  wheat agriculture soviet 
+Query: 3 :  134  bank money 
+
+R4 Fitness: 515.68 0.5 v: 0.7793229002081414  h: 0.7786402625323036  c: 0.7800067358777557  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  133  wheat agriculture 
+Query: 1 :  136  bank money central 
+Query: 2 :  169  cts shr 
+Query: 3 :  148  oil ecuador 
+
+R4 Fitness: 519.2 0.5 v: 0.7837677557731125  h: 0.7830769381260322  c: 0.784459793352421  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  135  wheat agriculture 
+Query: 1 :  170  cts revs shr 
+Query: 2 :  135  money bank 
+Query: 3 :  150  oil ecuador 
+
+R4 Fitness: 519.2 0.5 v: 0.7837677557731125  h: 0.7830769381260322  c: 0.784459793352421  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  135  wheat agriculture 
+Query: 1 :  170  cts revs shr 
+Query: 2 :  150  oil bpd ecuador 
+Query: 3 :  135  money bank 
+
+R5 Fitness: 301.84 0.5 v: 0.5589676711089253  h: 0.5152519486595275  c: 0.6107890884468477  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  110  sugar tonnes ec 
+Query: 1 :  95  oil opec bpd 
+Query: 2 :  50  ico brazil 
+Query: 3 :  88  bank banks 
+
+R5 Fitness: 301.84 0.5 v: 0.5589676711089253  h: 0.5152519486595275  c: 0.6107890884468477  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  110  sugar tonnes ec 
+Query: 1 :  95  oil bpd 
+Query: 2 :  50  ico brazil 
+Query: 3 :  88  bank banks 
+
+R5 Fitness: 297.44 0.5 v: 0.5471864764420423  h: 0.5090491120586222  c: 0.5915010431114285  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  107  sugar tonnes ec 
+Query: 1 :  91  oil bpd opec 
+Query: 2 :  57  talks ico 
+Query: 3 :  83  bank money 
+
+R5 Fitness: 310.25 0.5 v: 0.7360957979968473  h: 0.7344106431350647  c: 0.7377887040477277  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  90  sugar ec 
+Query: 1 :  73  coffee ico 
+Query: 2 :  41  surplus deficit 
+Query: 3 :  76  bank money banks 
+Query: 4 :  85  oil opec 
+
+R5 Fitness: 300.96 0.5 v: 0.5503450448800509  h: 0.5068792348896812  c: 0.6019645963746915  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  112  sugar ec tonnes 
+Query: 1 :  96  oil bpd opec 
+Query: 2 :  83  bank 
+Query: 3 :  51  brazil ico 
+
+R5 Fitness: 300.08 0.5 v: 0.5564107898620327  h: 0.5132160618213006  c: 0.6075446661771869  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  106  sugar ec tonnes 
+Query: 1 :  94  oil opec bpd 
+Query: 2 :  91  bank banks money 
+Query: 3 :  50  brazil ico 
+
+R5 Fitness: 305.15 0.5 v: 0.7310125535249833  h: 0.7259498571335591  c: 0.7361463592276769  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  93  sugar ec 
+Query: 1 :  80  coffee ico 
+Query: 2 :  84  oil opec 
+Query: 3 :  74  rate rates 
+Query: 4 :  28  deficit 
+
+R5 Fitness: 298.34999999999997 0.5 v: 0.6561612463060716  h: 0.651412103079107  c: 0.6609801456897685  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  85  oil bpd 
+Query: 1 :  50  ico brazil 
+Query: 2 :  84  bank banks 
+Query: 3 :  103  sugar tonnes 
+Query: 4 :  29  deficit 
+
+R5 Fitness: 306.84999999999997 0.5 v: 0.7109760575601382  h: 0.7072096970844093  c: 0.7147827495607956  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  91  sugar ec 
+Query: 1 :  74  coffee ico 
+Query: 2 :  83  bank banks money 
+Query: 3 :  85  oil opec 
+Query: 4 :  28  deficit 
+
+R5 Fitness: 301.84 0.5 v: 0.5589676711089253  h: 0.5152519486595275  c: 0.6107890884468477  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  110  sugar ec tonnes 
+Query: 1 :  95  oil bpd 
+Query: 2 :  50  ico brazil 
+Query: 3 :  88  bank banks 
+
+R6 Fitness: 646.85 0.5 v: 0.6292345756056111  h: 0.5933767463534206  c: 0.6697049260808106  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  168  tonnes wheat 
+Query: 1 :  73  shares 
+Query: 2 :  194  oil barrels 
+Query: 3 :  149  bank money 
+Query: 4 :  177  cts vs 
+
+R6 Fitness: 646.85 0.5 v: 0.6292345756056111  h: 0.5933767463534206  c: 0.6697049260808106  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  168  tonnes wheat 
+Query: 1 :  73  shares 
+Query: 2 :  194  oil barrels 
+Query: 3 :  149  bank money 
+Query: 4 :  177  cts vs 
+
+R6 Fitness: 647.6999999999999 0.5 v: 0.6292345756056111  h: 0.5933767463534206  c: 0.6697049260808106  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  168  tonnes wheat 
+Query: 1 :  73  shares 
+Query: 2 :  194  oil barrels 
+Query: 3 :  178  cts vs shr 
+Query: 4 :  149  bank money 
+
+R6 Fitness: 644.3 0.5 v: 0.626073756047646  h: 0.5904811203240697  c: 0.6662324829874179  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  165  tonnes wheat 
+Query: 1 :  151  bank money central 
+Query: 2 :  72  shares 
+Query: 3 :  193  oil barrels bpd 
+Query: 4 :  177  cts vs shr 
+
+R6 Fitness: 615.0 0.5 v: 0.6388603833287276  h: 0.6281205001796122  c: 0.6499739260546903  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  159  tonnes wheat 
+Query: 1 :  151  bank central money 
+Query: 2 :  91  crude opec bpd 
+Query: 3 :  41  ships 
+Query: 4 :  145  shr net vs 
+Query: 5 :  163  company shares 
+
+R6 Fitness: 631.55 0.5 v: 0.52842663288157  h: 0.4944387413971702  c: 0.5674321142684497  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  82  stg money 
+Query: 1 :  195  oil bpd barrels 
+Query: 2 :  163  tonnes wheat 
+Query: 3 :  125  exchange dollar 
+Query: 4 :  178  cts shr vs 
+
+R6 Fitness: 647.6999999999999 0.5 v: 0.6287018493567696  h: 0.592814284389691  c: 0.6692145015188085  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  73  shares 
+Query: 1 :  194  oil barrels bpd 
+Query: 2 :  149  bank money 
+Query: 3 :  168  tonnes wheat 
+Query: 4 :  178  cts shr vs 
+
+R6 Fitness: 640.9 0.5 v: 0.6296964774533023  h: 0.5936151622771885  c: 0.6704478635555389  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  70  shares 
+Query: 1 :  152  bank stg money 
+Query: 2 :  191  oil barrels bpd 
+Query: 3 :  167  tonnes wheat 
+Query: 4 :  174  cts shr vs 
+
+R6 Fitness: 643.4499999999999 0.5 v: 0.628691477064433  h: 0.592856606886459  c: 0.6691370754637522  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  73  shares 
+Query: 1 :  192  oil bpd 
+Query: 2 :  170  cts shr 
+Query: 3 :  149  bank money 
+Query: 4 :  173  tonnes wheat 
+
+R6 Fitness: 634.1 0.5 v: 0.5348072132283345  h: 0.49899813832626516  c: 0.5761530762223439  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  132  exchange dollar currency 
+Query: 1 :  199  oil bpd barrels 
+Query: 2 :  160  tonnes wheat 
+Query: 3 :  74  money 
+Query: 4 :  181  cts shr vs 
+
+R6 Fitness: 647.6999999999999 0.5 v: 0.6288141173305641  h: 0.5930174186598929  c: 0.6692100837231665  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  73  shares 
+Query: 1 :  194  oil bpd barrels 
+Query: 2 :  149  bank money 
+Query: 3 :  168  tonnes wheat 
+Query: 4 :  178  cts vs shr 
+
+R6 Fitness: 643.4499999999999 0.5 v: 0.6292345756056111  h: 0.5933767463534206  c: 0.6697049260808106  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  73  shares 
+Query: 1 :  192  oil bpd 
+Query: 2 :  170  cts shr 
+Query: 3 :  149  bank money 
+Query: 4 :  173  tonnes wheat 
+
+R6 Fitness: 629.85 0.5 v: 0.5184789516648647  h: 0.47749485441092104  c: 0.5671590619044249  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  59  stg 
+Query: 1 :  150  exchange dollar currency 
+Query: 2 :  195  oil barrels 
+Query: 3 :  159  tonnes wheat 
+Query: 4 :  178  cts vs shr 
+
+R6 Fitness: 647.6999999999999 0.5 v: 0.6227626986693546  h: 0.5902869507709417  c: 0.6590199202855059  kPenalty 0.03: intersectRation: 0.5  clusterCountError -1
+Query: 0 :  154  cts shr 
+Query: 1 :  150  oil barrels bpd 
+Query: 2 :  145  bank money 
+Query: 3 :  167  tonnes wheat 
+Query: 4 :  146  company shares 
+
+R6 Fitness: 613.36 0.5 v: 0.5740567325668438  h: 0.5699170200429078  c: 0.5782570244726429  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  64  shares 
+Query: 1 :  82  barrels bpd opec 
+Query: 2 :  85  spokesman strike 
+Query: 3 :  158  bank money stg 
+Query: 4 :  170  tonnes wheat 
+Query: 5 :  189  cts vs shr 
+
+NG6 Fitness: 1065.05 0.5 v: 0.6259029119327769  h: 0.594693397352515  c: 0.6605696107559794  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  235  chip clipper escrow 
+Query: 1 :  241  game hockey 
+Query: 2 :  294  god jesus christians 
+Query: 3 :  245  gun control guns 
+Query: 4 :  238  space nasa 
+
+NG6 Fitness: 1112.74 0.5 v: 0.698070964410346  h: 0.6986410687363208  c: 0.6975017897575658  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  227  clipper chip escrow 
+Query: 1 :  240  team hockey 
+Query: 2 :  248  gun control guns 
+Query: 3 :  292  god jesus christians 
+Query: 4 :  223  space nasa 
+Query: 5 :  127  graphics 
+
+NG6 Fitness: 1111.92 0.5 v: 0.708170257219569  h: 0.7091524705536746  c: 0.7071907609560574  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  230  chip escrow clipper 
+Query: 1 :  238  game hockey 
+Query: 2 :  241  gun guns control 
+Query: 3 :  290  god christians jesus 
+Query: 4 :  231  space nasa 
+Query: 5 :  126  graphics 
+
+NG6 Fitness: 1065.18 0.5 v: 0.6718902403349102  h: 0.6711214511883508  c: 0.6726607928421166  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  224  clipper chip escrow 
+Query: 1 :  78  file 
+Query: 2 :  240  team hockey 
+Query: 3 :  244  gun control guns 
+Query: 4 :  292  god jesus christians 
+Query: 5 :  221  space nasa 
+
+NG6 Fitness: 1112.74 0.5 v: 0.6980435667686266  h: 0.6986129168650427  c: 0.6974751439255107  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  227  chip escrow clipper 
+Query: 1 :  240  team hockey 
+Query: 2 :  292  god jesus christians 
+Query: 3 :  248  gun control guns 
+Query: 4 :  223  space nasa 
+Query: 5 :  127  graphics 
+
+NG6 Fitness: 1084.67 0.5 v: 0.6977546025853598  h: 0.7194744425891876  c: 0.6773077120925333  kPenalty 0.03: intersectRation: 0.5  clusterCountError 2
+Query: 0 :  222  clipper chip escrow 
+Query: 1 :  236  game hockey 
+Query: 2 :  60  file 
+Query: 3 :  236  gun guns control 
+Query: 4 :  286  god christians jesus 
+Query: 5 :  225  space nasa 
+Query: 6 :  108  graphics 
+
+NG6 Fitness: 1078.6499999999999 0.5 v: 0.6519977330757254  h: 0.6171205861000074  c: 0.6910532539048111  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  252  chip escrow clipper 
+Query: 1 :  247  game hockey 
+Query: 2 :  300  god christians jesus 
+Query: 3 :  255  space nasa 
+Query: 4 :  215  gun guns 
+
+NG6 Fitness: 1111.92 0.5 v: 0.7081669558423711  h: 0.7091562011695215  c: 0.7071804665881409  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  230  chip escrow clipper 
+Query: 1 :  238  game hockey 
+Query: 2 :  290  god christians jesus 
+Query: 3 :  241  gun control guns 
+Query: 4 :  231  space nasa 
+Query: 5 :  126  graphics 
+
+NG6 Fitness: 1128.3200000000002 0.5 v: 0.7238599225478086  h: 0.7241211846143568  c: 0.7235988489393538  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  247  chip escrow clipper 
+Query: 1 :  243  game hockey 
+Query: 2 :  296  god jesus christians 
+Query: 3 :  247  space nasa 
+Query: 4 :  214  gun guns 
+Query: 5 :  129  graphics 
+
+NG6 Fitness: 1078.6499999999999 0.5 v: 0.6519977330757254  h: 0.6171205861000074  c: 0.6910532539048111  kPenalty 0.03: intersectRation: 0.5  clusterCountError 0
+Query: 0 :  252  clipper escrow chip 
+Query: 1 :  247  game hockey 
+Query: 2 :  300  god jesus christians 
+Query: 3 :  255  space nasa 
+Query: 4 :  215  gun guns 
+
+NG3 Fitness: 618.64 0.5 v: 0.814067377630849  h: 0.849312836451098  c: 0.781630648035323  kPenalty 0.03: intersectRation: 0.5  clusterCountError 2
+Query: 0 :  19  henry 
+Query: 1 :  231  team teams season 
+Query: 2 :  211  space lunar nasa 
+Query: 3 :  242  god faith truth 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.8534294917016765  h: 0.8555719884227825  c: 0.8512976985241841  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  231  team teams season 
+Query: 1 :  239  space nasa lunar 
+Query: 2 :  242  god truth faith 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.853429366669712  h: 0.8555615541103524  c: 0.8513077802701234  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  231  team teams season 
+Query: 1 :  239  space lunar nasa 
+Query: 2 :  242  god faith truth 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.8534294917016765  h: 0.8555719884227825  c: 0.8512976985241841  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  231  team season teams 
+Query: 1 :  239  space nasa lunar 
+Query: 2 :  242  god faith truth 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.8534330118390446  h: 0.8555562431616968  c: 0.8513202928613501  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  231  team season teams 
+Query: 1 :  239  space nasa lunar 
+Query: 2 :  242  god truth faith 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.8534330118390446  h: 0.8555562431616968  c: 0.8513202928613501  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  231  team teams season 
+Query: 1 :  239  space nasa lunar 
+Query: 2 :  242  god faith truth 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.853429366669712  h: 0.8555615541103524  c: 0.8513077802701234  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  231  team season teams 
+Query: 1 :  239  space lunar nasa 
+Query: 2 :  242  god truth faith 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.8534294917016765  h: 0.8555719884227825  c: 0.8512976985241841  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  231  team season teams 
+Query: 1 :  239  space lunar nasa 
+Query: 2 :  242  god faith truth 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.853429366669712  h: 0.8555615541103524  c: 0.8513077802701234  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  231  team teams season 
+Query: 1 :  239  space lunar nasa 
+Query: 2 :  242  god faith truth 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.8534330118390446  h: 0.8555562431616968  c: 0.8513202928613501  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  231  team season teams 
+Query: 1 :  239  space nasa lunar 
+Query: 2 :  242  god truth faith 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.8534330118390446  h: 0.8555562431616968  c: 0.8513202928613501  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  242  god faith truth 
+Query: 1 :  239  space lunar nasa 
+Query: 2 :  231  team teams season 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.853429366669712  h: 0.8555615541103524  c: 0.8513077802701234  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  239  space lunar nasa 
+Query: 1 :  242  god faith truth 
+Query: 2 :  231  team season teams 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.8534294917016765  h: 0.8555719884227825  c: 0.8512976985241841  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  242  god faith truth 
+Query: 1 :  239  space lunar nasa 
+Query: 2 :  231  team teams season 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.8534294917016765  h: 0.8555719884227825  c: 0.8512976985241841  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  242  god faith truth 
+Query: 1 :  239  space lunar nasa 
+Query: 2 :  231  team season teams 
+
+NG3 Fitness: 618.64 0.5 v: 0.8133315685923439  h: 0.8493533854251132  c: 0.7802408735814292  kPenalty 0.03: intersectRation: 0.5  clusterCountError 2
+Query: 0 :  242  god faith truth 
+Query: 1 :  19  henry 
+Query: 2 :  211  space nasa lunar 
+Query: 3 :  231  team teams season 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.8534330118390446  h: 0.8555562431616968  c: 0.8513202928613501  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  242  god truth faith 
+Query: 1 :  239  space nasa lunar 
+Query: 2 :  231  team teams season 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.853429366669712  h: 0.8555615541103524  c: 0.8513077802701234  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  242  god faith truth 
+Query: 1 :  239  space nasa lunar 
+Query: 2 :  231  team teams season 
+
+NG3 Fitness: 647.9200000000001 0.5 v: 0.853429366669712  h: 0.8555615541103524  c: 0.8513077802701234  kPenalty 0.03: intersectRation: 0.5  clusterCountError 1
+Query: 0 :  242  god truth faith 
+Query: 1 :  239  space nasa lunar 
+Query: 2 :  231  team teams season 
+
+CRISIS4 Fitness: 1139.0 0.5 v: 0.748460676134072  h: 0.794046253849286  c: 0.7078249938790092  kPenalty 0.03: intersectRation: 0.5  clusterCountError 2
+Query: 0 :  257  colorado springs wildfires 
+Query: 1 :  254  boston explosion marathon 
+Query: 2 :  369  lax shots shooter 
+Query: 3 :  133  highparkfire 
+Query: 4 :  327  bigwet brisbane qpsmedia 
+
+CRISIS4 Fitness: 1171.7800000000002 0.5 v: 0.7257969385704592  h: 0.8113415094740662  c: 0.6565707692368726  kPenalty 0.03: intersectRation: 0.5  clusterCountError 3
+Query: 0 :  130  prayforboston 
+Query: 1 :  257  colorado springs wildfires 
+Query: 2 :  213  boston explosion marathon 
+Query: 3 :  369  lax shots shooter 
+Query: 4 :  133  highparkfire 
+Query: 5 :  327  bigwet qpsmedia brisbane 
+
+CRISIS4 Fitness: 1171.7800000000002 0.5 v: 0.7257389232050273  h: 0.8113272722134748  c: 0.6564851441665221  kPenalty 0.03: intersectRation: 0.5  clusterCountError 3
+Query: 0 :  130  prayforboston 
+Query: 1 :  257  colorado springs wildfires 
+Query: 2 :  213  boston explosion marathon 
+Query: 3 :  369  lax shots shooter 
+Query: 4 :  133  highparkfire 
+Query: 5 :  327  bigwet qpsmedia brisbane 
+
+CRISIS4 Fitness: 1171.7800000000002 0.5 v: 0.7262686209258477  h: 0.8120477856657602  c: 0.6568802876265649  kPenalty 0.03: intersectRation: 0.5  clusterCountError 3
+Query: 0 :  130  prayforboston 
+Query: 1 :  257  colorado wildfires springs 
+Query: 2 :  213  boston explosion marathon 
+Query: 3 :  369  lax shooter shots 
+Query: 4 :  133  highparkfire 
+Query: 5 :  327  bigwet brisbane qpsmedia 
+
