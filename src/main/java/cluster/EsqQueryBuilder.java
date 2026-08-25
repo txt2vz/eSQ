@@ -58,6 +58,8 @@ public class EsqQueryBuilder {
             final int rootAllele = rootOnesIndicesArray[i];
 
             arrayOfBuilders[i] = new BooleanQuery.Builder().add(tql.get(rootAllele), booleanClauseOccur);
+
+            //do not add additional query words for SINGLE
             if (builderMethod == EsqQueryBuilderMethod.SINGLE   ) {
                 continue;
             }
@@ -68,22 +70,22 @@ public class EsqQueryBuilder {
 
             //once we have the rootWord we use the intersectChromosome to determine if an intersecting word is to be added or not
             //the chromosome is divided into chunks of size MAX_INTERSECT_LIST_SIZE.  We only use the first k chunks - the rest of the chromosome is discarded
-            //
             int startIndex = i * MAX_INTERSECT_LIST_SIZE;
             int wordsInQuery = 1;
-            int z = 0;
+
+            //interersectGeneome is in chunks for size MAX_INTERSECT_LIST_SIZE where each chunk specifies which words to add from the intersectTermQueryList for a specific root word
+            int chunkIndex = 0;
             for (int j = startIndex; j < startIndex + MAX_INTERSECT_LIST_SIZE && j < intersectChromosome.length(); j++) {
-                final int intersectAllele = intersectChromosome.booleanValue(j) ? z : -1; ;
+                final int intersectAllele = intersectChromosome.booleanValue(j) ? chunkIndex : -1; ;
                 if (intersectAllele >= 0 && intersectTermQueryList != null
                         && intersectAllele < intersectTermQueryList.size() && wordsInQuery < MAX_QUERY_SIZE) {
 
                     arrayOfBuilders[i].add(intersectTermQueryList.get(intersectAllele), booleanClauseOccur);
                     wordsInQuery++;
                 }
-                z++;
+                chunkIndex++;
             }
         }
         return arrayOfBuilders;
     }
-
 }

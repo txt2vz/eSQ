@@ -29,29 +29,30 @@ public class ESQMain {
     static EsqQueryBuilder esqQueryBuilder;
     static EsqQueryBuilderMethod eSqQueryBuilderMethod = EsqQueryBuilderMethod.INTERSECT;
 
-    final static int popSize = 100;
+    final static int popSize = 200;
     final static int maxGen = 1200;
     final static int maxWordListValue = 80;
     final static int maxK = 8;
     final static int minK = 2;
-    final static int maxIntersectListSize = 5;
+    final static int maxIntersectListSize = 3;
     final static int maxQuerySize = 3;
     final static int numberOfJobs = 2;
     final static int numberMaxFitJobs = 5;
     final static boolean expandKeywordClustersWithPython = true;
+    static boolean deleteResultsCompareAtStart = true;
 
     static List<IndexEnum> indexList = Arrays.asList(
            
             IndexEnum.NG5,
             IndexEnum.CRISIS6,
-            IndexEnum.R4,
+            IndexEnum.R4
 
-     IndexEnum.CRISIS3,
-     IndexEnum.CRISIS4,
-     IndexEnum.NG3,
-     IndexEnum.NG6,
-     IndexEnum.R5,
-     IndexEnum.R6
+//     IndexEnum.CRISIS3,
+//     IndexEnum.CRISIS4,
+//     IndexEnum.NG3,
+//     IndexEnum.NG6,
+//     IndexEnum.R5,
+//     IndexEnum.R6
     );
     
     record BooleanQuerysResult(
@@ -106,6 +107,12 @@ public class ESQMain {
             // confusion with old results
             FileUtils.deleteDirectory(keywordDir);
             System.out.println("Keyword directory deleted successfully!");
+
+            if (deleteResultsCompareAtStart) {
+                File resultsFile = new File("results/results_compare.csv");
+                FileUtils.delete(resultsFile);
+                System.out.println("Results compare file deleted successfully!");
+            }
             
         } catch (IOException e) {
             System.out.println("Failed to delete keyword directory: " + e.getMessage());
@@ -130,8 +137,8 @@ public class ESQMain {
                             eSqQueryBuilderMethod, maxIntersectListSize, maxQuerySize);
 
                     final Factory<Genotype<BitGene>> gtf = Genotype.of(
-                            BitChromosome.of(6, 0.5),
-                            BitChromosome.of(maxWordListValue, rootChromosomeProbability),  //(double) maxK / ((double) maxWordListValue * 2)),
+                            BitChromosome.of((maxK -2), 0.5),
+                            BitChromosome.of(maxWordListValue, rootChromosomeProbability),
                             BitChromosome.of((maxK -2) * maxIntersectListSize, 0.5));
 
                     final Engine<BitGene, Double> engine = Engine
