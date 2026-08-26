@@ -64,16 +64,19 @@ public class EsqQueryBuilder {
 
             Set<Integer> intersectAlleles = new HashSet<>();
             int startIndex = i * MAX_INTERSECT_LIST_SIZE;
-
             int wordsInQuery = 1;
-            for (int j = startIndex; j < intersectChromosome.length()  && j < i + MAX_INTERSECT_LIST_SIZE; j++) {
-                final int intersectAllele =   intersectChromosome.booleanValue(j) ? j : -1; ;
-                if (intersectAllele >= 0 && intersectTermQueryList != null && intersectAlleles.add(intersectAllele)
+
+            //interersectGeneome is in chunks for size MAX_INTERSECT_LIST_SIZE where each chunk specifies which words to add from the intersectTermQueryList for a specific root word
+            int chunkIndex = 0;
+            for (int j = startIndex; j < startIndex + MAX_INTERSECT_LIST_SIZE && j < intersectChromosome.length(); j++) {
+                final int intersectAllele = intersectChromosome.booleanValue(j) ? chunkIndex : -1; ;
+                if (intersectAllele >= 0 && intersectTermQueryList != null
                         && intersectAllele < intersectTermQueryList.size() && wordsInQuery < MAX_QUERY_SIZE) {
 
                     arrayOfBuilders[i].add(intersectTermQueryList.get(intersectAllele), booleanClauseOccur);
                     wordsInQuery++;
                 }
+                chunkIndex++;
             }
         }
         return arrayOfBuilders;

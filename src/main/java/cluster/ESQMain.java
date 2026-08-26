@@ -27,7 +27,7 @@ public class ESQMain {
 
     static final double K_PENALTY = 0.04d;
     static EsqQueryBuilder esqQueryBuilder;
-    static EsqQueryBuilderMethod eSqQueryBuilderMethod = EsqQueryBuilderMethod.INTERSECT;
+    static EsqQueryBuilderMethod eSqQueryBuilderMethod = EsqQueryBuilderMethod.SINGLE;
 
     final static int popSize = 350;
     final static int maxGen = 1500;
@@ -43,15 +43,15 @@ public class ESQMain {
     static List<IndexEnum> indexList = Arrays.asList(
            
             IndexEnum.NG5,
-            IndexEnum.CRISIS6,
-            IndexEnum.R4
-
-    // IndexEnum.CRISIS3,
-    // IndexEnum.CRISIS4,
-    // IndexEnum.NG3,
-    // IndexEnum.NG6,
-    // IndexEnum.R5,
-    // IndexEnum.R6
+//            IndexEnum.CRISIS6,
+//            IndexEnum.R4,
+//
+//     IndexEnum.CRISIS3,
+//     IndexEnum.CRISIS4,
+//     IndexEnum.NG3,
+//     IndexEnum.NG6,
+//     IndexEnum.R5,
+     IndexEnum.R6
     );
     
     record BooleanQuerysResult(
@@ -85,7 +85,7 @@ public class ESQMain {
                
         final int overCount  = querysResult.rootOnesIndicesArray.length > maxK ? querysResult.rootOnesIndicesArray.length - maxK : 0;
 
-        if (overCount > maxK){//  (maxK * 1.1)) {
+        if (overCount > 0){//  (maxK * 1.1)) {
             return 0.0d;
         }
 
@@ -160,6 +160,10 @@ public class ESQMain {
                                             System.out.println("Gen: " + ind.generation() + " Index: " + index.name()
                                                     + " bestPhenoFit: " + ind.bestFitness() + " k: " + kForBestIndividual);
                                         }
+//                                        if (ind.generation() ==30) {
+//                                            eSqQueryBuilderMethod = EsqQueryBuilderMethod.INTERSECT;
+//                                            System.out.println("Intersect: " + ind.generation() + " Index: " + index.name() + " Changed method");
+//                                        }
                                     })
                                     .peek(statistics)
                                     .collect(toBestPhenotype());
