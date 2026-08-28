@@ -84,6 +84,7 @@ public class EsqQueryBuilder {
                     wordsInQuery++;
                 }
                 chunkIndex++;
+
             }
         }
         return arrayOfBuilders;

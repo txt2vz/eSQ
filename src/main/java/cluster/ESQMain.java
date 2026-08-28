@@ -29,12 +29,12 @@ public class ESQMain {
     static EsqQueryBuilder esqQueryBuilder;
     static EsqQueryBuilderMethod eSqQueryBuilderMethod = EsqQueryBuilderMethod.INTERSECT;
 
-    final static int popSize = 200;
+    final static int popSize = 100;
     final static int maxGen = 1200;
     final static int maxWordListValue = 80;
     final static int maxK = 8;
     final static int minK = 2;
-    final static int maxIntersectListSize = 3;
+    final static int maxIntersectListSize = 5;
     final static int maxQuerySize = 3;
     final static int numberOfJobs = 2;
     final static int numberMaxFitJobs = 5;
@@ -70,12 +70,10 @@ public class ESQMain {
         final int bitCount =  kChromosome.bitCount();
         final int k = bitCount + 2;
         assert k >= 2 && k <= 8;
-                //bitCount > maxK ? maxK : bitCount;
 
         int[] rootOnesIndicesArray = rootChromosome.ones().toArray();
         return new BooleanQuerysResult(k, rootOnesIndicesArray, intersectChromosome);
     }
-     
 
     static double searchQueryFitness(final Genotype<BitGene> gt) {
 
@@ -84,12 +82,6 @@ public class ESQMain {
         if (querysResult.rootOnesIndicesArray.length < querysResult.k) {
             return Double.NEGATIVE_INFINITY;
         }
-               
-       // final int overCount  = querysResult.rootOnesIndicesArray.length > maxK ? querysResult.rootOnesIndicesArray.length - maxK : 0;
-
-      //  if (overCount > maxK){//  (maxK * 1.1)) {
-      //      return 0.0d;
-       // }
 
         BooleanQuery.Builder[] bqbArray = esqQueryBuilder.getIntersectExpandedQueries(querysResult.rootOnesIndicesArray, querysResult.intersectChromosome, querysResult.k);
         QuerySet querySet = new QuerySet(bqbArray);
