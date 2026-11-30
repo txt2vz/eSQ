@@ -8,18 +8,17 @@
         ],
         [
             "vs",
-            "revs",
-            "profit"
+            "shr",
+            "revs"
         ],
         [
             "bank",
-            "money",
-            "currency"
+            "money"
         ],
         [
-            "crude",
-            "barrel",
-            "barrels"
+            "oil",
+            "barrels",
+            "energy"
         ]
     ]
 }

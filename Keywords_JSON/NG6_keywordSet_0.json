@@ -12,9 +12,9 @@
             "gun"
         ],
         [
-            "encryption",
             "chip",
-            "key"
+            "clipper",
+            "encryption"
         ],
         [
             "game",

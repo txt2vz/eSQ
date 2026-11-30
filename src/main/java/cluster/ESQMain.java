@@ -45,14 +45,14 @@ public class ESQMain {
            
             IndexEnum.NG5,
             IndexEnum.CRISIS6,
-            IndexEnum.R4
+            IndexEnum.R4,
 
-//     IndexEnum.CRISIS3,
-//     IndexEnum.CRISIS4,
-//     IndexEnum.NG3,
-//     IndexEnum.NG6,
-//     IndexEnum.R5,
-//     IndexEnum.R6
+    IndexEnum.CRISIS3,
+    IndexEnum.CRISIS4,
+    IndexEnum.NG3,
+    IndexEnum.NG6,
+    IndexEnum.R5,
+    IndexEnum.R6
     );
     
     record BooleanQuerysResult(
@@ -95,6 +95,9 @@ public class ESQMain {
         QuerySet querySet = new QuerySet(bqbArray);
         final int uniqueHits = querySet.getTotalHitsReturnedByOnlyOneQuery();
         return uniqueHits * (1.0 - (K_PENALTY * querysResult.k)) ;// - overCount;
+  //     double compactness = uniqueHits * uniqueHits / (double) (querySet.getTotalHitsAllQueries() + 1);
+   //     double overlapPenalty = Math.max(0, querySet.getTotalHitsAllQueries() - uniqueHits);
+   //     return compactness - 0.05 * overlapPenalty - 0.03 * querysResult.k;
     }
 
     public static void main(String[] args) throws Exception {

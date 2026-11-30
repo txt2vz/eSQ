@@ -2,23 +2,24 @@
     "dataSetName": "R5",
     "keyWordClusters": [
         [
+            "coffee",
+            "ico"
+        ],
+        [
             "sugar",
-            "tonnes",
-            "soviet"
+            "ec"
         ],
         [
-            "ico",
-            "talks"
+            "bank",
+            "banks"
         ],
         [
-            "rate",
-            "interest",
-            "bank"
+            "deficit"
         ],
         [
-            "crude",
+            "oil",
             "bpd",
-            "opec"
+            "crude"
         ]
     ]
 }

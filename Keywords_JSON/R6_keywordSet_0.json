@@ -12,12 +12,11 @@
         ],
         [
             "cts",
-            "net",
-            "loss"
+            "shr",
+            "net"
         ],
         [
             "oil",
-            "bpd",
             "opec"
         ]
     ]

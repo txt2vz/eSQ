@@ -26,6 +26,13 @@ task runESQ(type: JavaExec) {
     jvmArgs += ['--add-modules', 'jdk.incubator.vector'] 
 }
 
+task runSimpleGE3(type: JavaExec) {
+    group = "Execution"
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'cluster.SimpleGE3QuerySearch'
+    jvmArgs += ['--add-modules', 'jdk.incubator.vector']
+}
+
 task runBuildIndex(type: JavaExec) {
     group = "Execution"
     classpath = sourceSets.main.runtimeClasspath

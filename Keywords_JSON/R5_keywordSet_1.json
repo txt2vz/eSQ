@@ -11,12 +11,14 @@
         ],
         [
             "bank",
-            "banks",
-            "rates"
+            "banks"
+        ],
+        [
+            "deficit"
         ],
         [
             "oil",
-            "bpd",
+            "opec",
             "crude"
         ]
     ]

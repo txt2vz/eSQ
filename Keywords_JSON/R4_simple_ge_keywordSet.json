@@ -1,0 +1,24 @@
+{
+    "dataSetName": "R4",
+    "keyWordClusters": [
+        [
+            "bank",
+            "rates",
+            "money"
+        ],
+        [
+            "wheat",
+            "tonnes"
+        ],
+        [
+            "crude",
+            "barrels",
+            "energy"
+        ],
+        [
+            "net",
+            "vs",
+            "revs"
+        ]
+    ]
+}
