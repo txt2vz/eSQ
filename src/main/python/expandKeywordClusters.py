@@ -40,7 +40,7 @@ DATASETS: Dict[str, DatasetConfig] = {
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[2]
 DATASETS_DIR = REPO_ROOT / "datasets"
-KEYWORD_ROOT = REPO_ROOT / "Keywords_JSON"
+KEYWORD_ROOT = REPO_ROOT / "GEKeywords_JSON"
 RESULTS_DIR = REPO_ROOT / "results"
 #RESULTS_CSV = RESULTS_DIR / "results_compareStemmed.csv"
 RESULTS_CSV = RESULTS_DIR / "results_compare.csv"
@@ -341,6 +341,8 @@ def run_experiment(keyword_file: str | Path, dataset_filter: str | None = None, 
     resolved_keyword_path = resolve_keyword_file_path(keyword_file)
     dataset_name, keyword_sets = load_keyword_file(resolved_keyword_path)
 
+
+
     if dataset_filter and dataset_name != dataset_filter:
         if strict:
             raise ValueError(
@@ -461,6 +463,12 @@ def main() -> None:
     if args.list:
         list_datasets()
         return
+
+# Clear the results CSV file at the start of each experiment run to avoid appending to old results.
+    if RESULTS_CSV.exists():
+      print(f"Clearing existing results file: {RESULTS_CSV}")
+      with open(RESULTS_CSV, "r+", encoding="utf-8") as file:
+          file.truncate(0)
 
     if args.keyword_file:
         run_experiment(args.keyword_file, dataset_filter=args.dataset, strict=bool(args.dataset))

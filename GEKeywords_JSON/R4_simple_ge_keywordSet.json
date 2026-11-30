@@ -1,0 +1,23 @@
+{
+    "dataSetName": "R4",
+    "keyWordClusters": [
+        [
+            "agriculture",
+            "wheat"
+        ],
+        [
+            "bank",
+            "rates",
+            "currency"
+        ],
+        [
+            "oil",
+            "opec",
+            "crude"
+        ],
+        [
+            "shr",
+            "vs"
+        ]
+    ]
+}

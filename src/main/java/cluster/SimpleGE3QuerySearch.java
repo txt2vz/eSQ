@@ -122,9 +122,18 @@ public class SimpleGE3QuerySearch {
         return queries;
     }
 
-    public static void main(String[] args) throws IOException {
-        Indexes.setIndex(IndexEnum.R4);
+    /** Runs the genetic search once on the selected index. */
+    public static SearchResult run(IndexEnum index, int runNumber) throws IOException {
+        // The index state is shared globally. Reuse it for repeated runs on the same
+        // index, and close it before switching to another index.
+        if (Indexes.index != index || Indexes.indexReader == null) {
+            if (Indexes.indexReader != null) {
+                Indexes.indexReader.close();
+            }
+            Indexes.setIndex(index);
+        }
         Indexes.setImportantTermQueryList(MAX_WORD_LIST_SIZE);
+
         if (Indexes.termQueryList.isEmpty()) {
             throw new IllegalStateException(Indexes.index.name() + " must provide at least one candidate term.");
         }
@@ -145,17 +154,20 @@ public class SimpleGE3QuerySearch {
                 .build();
 
         EvolutionStatistics<Double, ?> statistics = EvolutionStatistics.ofNumber();
+        System.out.printf("%n%s, run %d:%n", index.name(), runNumber);
         Phenotype<IntegerGene, Double> best = engine.stream()
                 .limit(MAX_GENERATIONS)
                 .peek(statistics)
                 .peek(result -> {
-                    if (result.generation() % 2 == 0) {
+                    if (result.generation() % 20 == 0) {
                         List<List<TermQuery>> bestQueries = decode(
                                 result.bestPhenotype().genotype(),
                                 Indexes.termQueryList,
                                 Indexes.orderedIntersectMap);
                         int bestUniqueHits = countUniqueHits(toQueries(bestQueries));
-                        double percentOfDocuments = bestUniqueHits / (double) totalDocuments * 100.0;
+                        double percentOfDocuments = totalDocuments == 0
+                                ? 0.0
+                                : bestUniqueHits / (double) totalDocuments * 100.0;
                         System.out.printf(
                                 Locale.ROOT,
                                 "Generation %d: best fitness %.2f; %d unique hits (%.2f%% of %d %s documents); %d clusters%n",
@@ -174,22 +186,63 @@ public class SimpleGE3QuerySearch {
                 best.genotype(),
                 Indexes.termQueryList,
                 Indexes.orderedIntersectMap);
-        QuerySet querySet = new QuerySet(toQueries(bestQueries));
+        int uniqueHits = countUniqueHits(toQueries(bestQueries));
+        return new SearchResult(index, runNumber, best.fitness(), uniqueHits, totalDocuments, bestQueries);
+    }
 
-        System.out.println("Best fitness (documents matched by exactly one query): " + best.fitness());
-        System.out.println("Best unique hits: " + countUniqueHits(toQueries(bestQueries)));
-        System.out.println("Best cluster count: " + bestQueries.size());
-        querySet.printQueryTermLists();
-       // System.out.println(statistics);
+    public static void main(String[] args) throws IOException {
+        SimpleGE3QuerySearchOrchestrator.main(args);
+    }
 
-        File outputDirectory = new File("Keywords_JSON");
-        if (!outputDirectory.exists() && !outputDirectory.mkdirs()) {
-            throw new IOException("Could not create output directory: " + outputDirectory.getAbsolutePath());
+    public static final class SearchResult {
+        private final IndexEnum index;
+        private final int runNumber;
+        private final double fitness;
+        private final int uniqueHits;
+        private final int totalDocuments;
+        private final List<List<TermQuery>> queries;
+
+        private SearchResult(
+                IndexEnum index,
+                int runNumber,
+                double fitness,
+                int uniqueHits,
+                int totalDocuments,
+                List<List<TermQuery>> queries) {
+            this.index = index;
+            this.runNumber = runNumber;
+            this.fitness = fitness;
+            this.uniqueHits = uniqueHits;
+            this.totalDocuments = totalDocuments;
+            this.queries = queries;
         }
-        File outputFile = new File(
-                outputDirectory,
-                Indexes.index.name() + "_simple_ge_keywordSet.json");
-        querySet.writeQueryTermsJson(outputFile);
-        System.out.println("Keyword queries written to " + outputFile.getAbsolutePath());
+
+        public IndexEnum index() {
+            return index;
+        }
+
+        public int runNumber() {
+            return runNumber;
+        }
+
+        public double fitness() {
+            return fitness;
+        }
+
+        public int uniqueHits() {
+            return uniqueHits;
+        }
+
+        public int totalDocuments() {
+            return totalDocuments;
+        }
+
+        public List<List<TermQuery>> queries() {
+            return queries;
+        }
+
+        public QuerySet toQuerySet() {
+            return new QuerySet(toQueries(queries));
+        }
     }
 }
