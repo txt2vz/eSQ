@@ -4,21 +4,24 @@ import index.IndexEnum;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
-import org.apache.commons.io.FileUtils;
+//import org.apache.commons.io.FileUtils;
 
 import groovy.time.TimeCategory;
 import groovy.time.TimeDuration;
 
 public final class SimpleGE3QuerySearchOrchestrator {
 
-    private static final boolean deleteResultsCompareAtStart = true;
+    //private static final boolean deleteResultsCompareAtStart = true;
     private static final int DEFAULT_RUNS_PER_INDEX = 5;
-    private static final List<IndexEnum> INDEXES = List.of(IndexEnum.NG5, IndexEnum.R4, IndexEnum.CRISIS6);
-    // List.of(IndexEnum.NG3, IndexEnum.NG5, IndexEnum.R4, IndexEnum.R5,
-    // IndexEnum.R6, IndexEnum.CRISIS3, IndexEnum.CRISIS4, IndexEnum.NG6);
+    private static final List<IndexEnum> INDEXES = 
+    List.of(IndexEnum.NG5, IndexEnum.R4, IndexEnum.CRISIS6);
+ //    List.of(IndexEnum.NG3, IndexEnum.NG5, IndexEnum.R4, IndexEnum.R5, IndexEnum.R6, IndexEnum.CRISIS3, IndexEnum.CRISIS4, IndexEnum.NG6);
 
     private SimpleGE3QuerySearchOrchestrator() {
     }
@@ -34,10 +37,13 @@ public final class SimpleGE3QuerySearchOrchestrator {
         }
 
         File outputDirectory = new File("GEKeywords_JSON");
+
+        
         if (!outputDirectory.exists() && !outputDirectory.mkdirs()) {
             throw new IOException(
                     "Could not create output directory: " + outputDirectory.getAbsolutePath());
         }
+        deleteExistingJsonFiles(outputDirectory);
 
         for (IndexEnum index : INDEXES) {
             System.out.printf("%nRunning %s (%d runs)%n", index.name(), runsPerIndex);
@@ -82,5 +88,16 @@ public final class SimpleGE3QuerySearchOrchestrator {
         final Date endJavaRun = new Date();
         TimeDuration duration = TimeCategory.minus(endJavaRun, startRun);
         System.out.println("Duration for Keyword Generation: " + duration);
+    }
+
+    private static void deleteExistingJsonFiles(File directory) throws IOException {
+        try (var files = Files.list(directory.toPath())) {
+            for (Path file : files
+                    .filter(Files::isRegularFile)
+                    .filter(path -> path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".json"))
+                    .toList()) {
+                Files.delete(file);
+            }
+        }
     }
 }
