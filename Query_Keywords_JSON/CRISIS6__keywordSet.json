@@ -1,0 +1,30 @@
+{
+    "dataSetName": "CRISIS6",
+    "keyWordClusters": [
+        [
+            "explosion",
+            "fertilizer"
+        ],
+        [
+            "boston",
+            "bombing",
+            "bomb"
+        ],
+        [
+            "#yycflood",
+            "#yyc"
+        ],
+        [
+            "hurricane",
+            "sandy"
+        ],
+        [
+            "flood",
+            "river",
+            "queensland"
+        ],
+        [
+            "tornado"
+        ]
+    ]
+}

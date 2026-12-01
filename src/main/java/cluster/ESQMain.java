@@ -34,7 +34,7 @@ public final class ESQmain {
             throw new IllegalArgumentException("Run count must be at least 1.");
         }
 
-        File outputDirectory = new File("GEKeywords_JSON");
+        File outputDirectory = new File("Query_Keywords_JSON");
         
         if (!outputDirectory.exists() && !outputDirectory.mkdirs()) {
             throw new IOException(
@@ -78,7 +78,7 @@ public final class ESQmain {
 
             File outputFile = new File(
                     outputDirectory,
-                    best.index().name() + "_simple_ge_keywordSet.json");
+                    best.index().name() + "__keywordSet.json");
             querySet.writeQueryTermsJson(outputFile);
 
         }
