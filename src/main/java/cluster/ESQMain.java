@@ -13,7 +13,7 @@ import java.util.Locale;
 import groovy.time.TimeCategory;
 import groovy.time.TimeDuration;
 
-public final class ESQmain {
+public final class ESQMain {
 
     private static final boolean expandKeywordClustersWithPython = true;
     private static final int DEFAULT_RUNS_PER_INDEX = 7;
@@ -21,7 +21,7 @@ public final class ESQmain {
          List.of(IndexEnum.NG5, IndexEnum.R4, IndexEnum.CRISIS6);
  //      List.of(IndexEnum.NG3, IndexEnum.NG5, IndexEnum.R4, IndexEnum.R5, IndexEnum.R6, IndexEnum.CRISIS3, IndexEnum.CRISIS4, IndexEnum.NG6);
 
-    private ESQmain() {
+    private ESQMain() {
     }
 
     public static void main(String[] args) throws IOException, InterruptedException {

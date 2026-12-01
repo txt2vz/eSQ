@@ -190,7 +190,7 @@ public class ClusterQuerySearch {
     }
 
     public static void main(String[] args) throws IOException, InterruptedException {
-        ESQmain.main(args);
+        ESQMain.main(args);
     }
 
     public static final class SearchResult {
