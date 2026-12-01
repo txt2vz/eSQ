@@ -2,11 +2,13 @@
     "dataSetName": "NG5",
     "keyWordClusters": [
         [
-            "sale"
+            "god",
+            "christians",
+            "jesus"
         ],
         [
-            "space",
-            "nasa"
+            "windows",
+            "file"
         ],
         [
             "team",
@@ -14,13 +16,11 @@
             "hockey"
         ],
         [
-            "windows",
-            "file"
+            "sale"
         ],
         [
-            "god",
-            "jesus",
-            "christians"
+            "space",
+            "nasa"
         ]
     ]
 }

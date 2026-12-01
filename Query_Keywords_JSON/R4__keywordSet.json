@@ -2,22 +2,24 @@
     "dataSetName": "R4",
     "keyWordClusters": [
         [
-            "oil",
-            "barrel",
-            "crude"
+            "vs",
+            "cts",
+            "shr"
         ],
         [
             "wheat",
-            "agriculture"
+            "agriculture",
+            "tonnes"
         ],
         [
-            "vs",
-            "loss"
+            "oil",
+            "energy",
+            "opec"
         ],
         [
             "bank",
-            "currency",
-            "money"
+            "rates",
+            "currency"
         ]
     ]
 }

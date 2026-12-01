@@ -43,10 +43,8 @@ REPO_ROOT = SCRIPT_DIR.parents[2]
 DATASETS_DIR = REPO_ROOT / "datasets"
 KEYWORD_ROOT = REPO_ROOT / "Query_Keywords_JSON"
 RESULTS_DIR = REPO_ROOT / "results"
-#RESULTS_CSV = RESULTS_DIR / "results_compareStemmed.csv"
-RESULTS_CSV = RESULTS_DIR / "results_compare.csv"
-#RESULTS_CSV = RESULTS_DIR / "results_compare6.csv"
-#RESULTS_CSV = RESULTS_DIR / "results_R4_NG5_CRISIS6.csv"
+RESULTS_CSV = RESULTS_DIR / "results.csv"
+
 
 #STEMMER = PorterStemmer()
 
