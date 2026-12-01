@@ -17,7 +17,6 @@ import org.apache.lucene.search.BooleanQuery;
 import org.apache.lucene.search.TermQuery;
 import org.apache.lucene.search.TotalHitCountCollector;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
@@ -29,7 +28,7 @@ import java.util.Set;
 
 import static io.jenetics.engine.EvolutionResult.toBestPhenotype;
 
-public class SimpleGE3QuerySearch {
+public class ClusterQuerySearch {
 
     private static final int MIN_CLUSTER_COUNT = 2;
     private static final int MAX_CLUSTER_COUNT = 8;
@@ -39,7 +38,7 @@ public class SimpleGE3QuerySearch {
     private static final int POPULATION_SIZE = 100;
     private static final int MAX_GENERATIONS = 200;
 
-    private SimpleGE3QuerySearch() {}
+    private ClusterQuerySearch() {}
 
     private static double fitness(Genotype<IntegerGene> genotype) {
         List<List<TermQuery>> queries = decode(
@@ -145,7 +144,7 @@ public class SimpleGE3QuerySearch {
                         CODON_MAX,
                         1 + MAX_CLUSTER_COUNT * (MAX_WORDS_PER_QUERY + 1)));
         Engine<IntegerGene, Double> engine = Engine
-                .builder(SimpleGE3QuerySearch::fitness, genotypeFactory)
+                .builder(ClusterQuerySearch::fitness, genotypeFactory)
                 .populationSize(POPULATION_SIZE)
                 .selector(new TournamentSelector<>(3))
                 .alterers(
@@ -190,8 +189,8 @@ public class SimpleGE3QuerySearch {
         return new SearchResult(index, runNumber, best.fitness(), uniqueHits, totalDocuments, bestQueries);
     }
 
-    public static void main(String[] args) throws IOException {
-        SimpleGE3QuerySearchOrchestrator.main(args);
+    public static void main(String[] args) throws IOException, InterruptedException {
+        ESQmain.main(args);
     }
 
     public static final class SearchResult {

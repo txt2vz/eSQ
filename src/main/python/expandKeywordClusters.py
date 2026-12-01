@@ -37,6 +37,7 @@ DATASETS: Dict[str, DatasetConfig] = {
 
 }
 
+DELETE_RESULTS_CSV = False  # Set to True to delete the results CSV file at the start of each run
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[2]
 DATASETS_DIR = REPO_ROOT / "datasets"
@@ -341,8 +342,6 @@ def run_experiment(keyword_file: str | Path, dataset_filter: str | None = None, 
     resolved_keyword_path = resolve_keyword_file_path(keyword_file)
     dataset_name, keyword_sets = load_keyword_file(resolved_keyword_path)
 
-
-
     if dataset_filter and dataset_name != dataset_filter:
         if strict:
             raise ValueError(
@@ -464,8 +463,9 @@ def main() -> None:
         list_datasets()
         return
 
-# Clear the results CSV file at the start of each experiment run to avoid appending to old results.
-    if RESULTS_CSV.exists():
+    if DELETE_RESULTS_CSV and RESULTS_CSV.exists():
+       
+# Clear the results CSV file at the start of each experiment run to avoid appending to old results.  
       print(f"Clearing existing results file: {RESULTS_CSV}")
       with open(RESULTS_CSV, "r+", encoding="utf-8") as file:
           file.truncate(0)
