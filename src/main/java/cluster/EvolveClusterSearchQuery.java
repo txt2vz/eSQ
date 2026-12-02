@@ -28,7 +28,7 @@ import java.util.Set;
 
 import static io.jenetics.engine.EvolutionResult.toBestPhenotype;
 
-public class ClusterQuerySearch {
+public class EvolveClusterSearchQuery {
 
     private static final int MIN_CLUSTER_COUNT = 2;
     private static final int MAX_CLUSTER_COUNT = 8;
@@ -38,7 +38,7 @@ public class ClusterQuerySearch {
     private static final int POPULATION_SIZE = 100;
     private static final int MAX_GENERATIONS = 200;
 
-    private ClusterQuerySearch() {}
+    private EvolveClusterSearchQuery() {}
 
     private static double fitness(Genotype<IntegerGene> genotype) {
         List<List<TermQuery>> queries = decode(
@@ -144,7 +144,7 @@ public class ClusterQuerySearch {
                         CODON_MAX,
                         1 + MAX_CLUSTER_COUNT * (MAX_WORDS_PER_QUERY + 1)));
         Engine<IntegerGene, Double> engine = Engine
-                .builder(ClusterQuerySearch::fitness, genotypeFactory)
+                .builder(EvolveClusterSearchQuery::fitness, genotypeFactory)
                 .populationSize(POPULATION_SIZE)
                 .selector(new TournamentSelector<>(3))
                 .alterers(

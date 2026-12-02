@@ -44,10 +44,10 @@ public final class ESQMain {
 
         for (IndexEnum index : INDEXES) {
             System.out.printf("%nRunning %s (%d runs)%n", index.name(), runsPerIndex);
-            ClusterQuerySearch.SearchResult best = null;
+            EvolveClusterSearchQuery.SearchResult best = null;
 
             for (int run = 1; run <= runsPerIndex; run++) {
-                ClusterQuerySearch.SearchResult result = ClusterQuerySearch.run(index, run);
+                EvolveClusterSearchQuery.SearchResult result = EvolveClusterSearchQuery.run(index, run);
 
                 System.out.printf(
                         "Run %d result: fitness %.2f; %d unique hits%n",
