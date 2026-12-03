@@ -33,7 +33,6 @@ public class EvolveClusterSearchQuery {
     private static final int MIN_CLUSTER_COUNT = 2;
     private static final int MAX_CLUSTER_COUNT = 8;
     private static final int MAX_WORDS_PER_QUERY = 3;
-    private static final int MAX_WORD_LIST_SIZE = 80;
     private static final int CODON_MAX = 256;
     private static final int POPULATION_SIZE = 100;
     private static final int MAX_GENERATIONS = 200;
@@ -123,15 +122,6 @@ public class EvolveClusterSearchQuery {
 
     /** Runs the genetic search once on the selected index. */
     public static SearchResult run(IndexEnum index, int runNumber) throws IOException {
-        // The index state is shared globally. Reuse it for repeated runs on the same
-        // index, and close it before switching to another index.
-        if (Indexes.index != index || Indexes.indexReader == null) {
-            if (Indexes.indexReader != null) {
-                Indexes.indexReader.close();
-            }
-            Indexes.setIndex(index);
-        }
-        Indexes.setImportantTermQueryList(MAX_WORD_LIST_SIZE);
 
         if (Indexes.termQueryList.isEmpty()) {
             throw new IllegalStateException(Indexes.index.name() + " must provide at least one candidate term.");

@@ -1,6 +1,7 @@
 package cluster;
 
 import index.IndexEnum;
+import index.Indexes;
 
 import java.io.File;
 import java.io.IOException;
@@ -20,6 +21,7 @@ public final class ESQMain {
     private static final List<IndexEnum> INDEXES = 
          List.of(IndexEnum.NG5, IndexEnum.R4, IndexEnum.CRISIS6);
  //      List.of(IndexEnum.NG3, IndexEnum.NG5, IndexEnum.R4, IndexEnum.R5, IndexEnum.R6, IndexEnum.CRISIS3, IndexEnum.CRISIS4, IndexEnum.NG6);
+    private static final int MAX_WORD_LIST_SIZE = 80;
 
     private ESQMain() {
     }
@@ -45,6 +47,8 @@ public final class ESQMain {
         for (IndexEnum index : INDEXES) {
             System.out.printf("%nRunning %s (%d runs)%n", index.name(), runsPerIndex);
             EvolveClusterSearchQuery.SearchResult best = null;
+            Indexes.setIndex(index);
+            Indexes.setImportantTermQueryList(MAX_WORD_LIST_SIZE);
 
             for (int run = 1; run <= runsPerIndex; run++) {
                 EvolveClusterSearchQuery.SearchResult result = EvolveClusterSearchQuery.run(index, run);
