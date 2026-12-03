@@ -17,10 +17,10 @@ import groovy.time.TimeDuration;
 public final class ESQMain {
 
     private static final boolean expandKeywordClustersWithPython = true;
-    private static final int DEFAULT_RUNS_PER_INDEX = 7;
+    private static final int DEFAULT_RUNS_PER_INDEX = 5;
     private static final List<IndexEnum> INDEXES = 
          List.of(IndexEnum.NG5, IndexEnum.R4, IndexEnum.CRISIS6);
- //      List.of(IndexEnum.NG3, IndexEnum.NG5, IndexEnum.R4, IndexEnum.R5, IndexEnum.R6, IndexEnum.CRISIS3, IndexEnum.CRISIS4, IndexEnum.NG6);
+   //    List.of(IndexEnum.NG3, IndexEnum.NG5, IndexEnum.NG6, IndexEnum.R4,  IndexEnum.R5, IndexEnum.R6, IndexEnum.CRISIS3, IndexEnum.CRISIS4, IndexEnum.CRISIS6);
     private static final int MAX_WORD_LIST_SIZE = 80;
 
     private ESQMain() {

@@ -2,27 +2,30 @@
     "dataSetName": "CRISIS6",
     "keyWordClusters": [
         [
-            "hurricane"
+            "hurricane",
+            "sandy"
         ],
         [
-            "#abflood"
+            "texas",
+            "explosion",
+            "west"
         ],
         [
-            "boston",
-            "suspects",
-            "bombing"
+            "#yycflood",
+            "#yyc"
         ],
         [
             "oklahoma"
         ],
         [
-            "flood",
-            "queensland"
+            "boston",
+            "suspects",
+            "marathon"
         ],
         [
-            "explosion",
-            "west",
-            "injured"
+            "flood",
+            "river",
+            "australia"
         ]
     ]
 }

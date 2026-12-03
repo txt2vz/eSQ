@@ -32,30 +32,15 @@ DATASETS: Dict[str, DatasetConfig] = {
     "R4": DatasetConfig(folder_path="R4", description="Reuters 4 dataset"),
     "R5": DatasetConfig(folder_path="R5", description="Reuters 5 dataset"),
     "R6": DatasetConfig(folder_path="R6", description="Reuters 6 dataset"),
-    "BBC5": DatasetConfig(folder_path="BBC5", description="BBC News dataset with 5 classes"),
-    "BBC4": DatasetConfig(folder_path="BBC4", description="BBC News dataset with 4 classes"),
-
 }
 
-DELETE_RESULTS_CSV = False  # Set to True to delete the results CSV file at the start of each run
+DELETE_RESULTS_CSV = True  # Set to True to delete the results CSV file at the start of each run
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[2]
 DATASETS_DIR = REPO_ROOT / "datasets"
 KEYWORD_ROOT = REPO_ROOT / "Query_Keywords_JSON"
 RESULTS_DIR = REPO_ROOT / "results"
 RESULTS_CSV = RESULTS_DIR / "results.csv"
-
-
-#STEMMER = PorterStemmer()
-
-
-#def normalize_text(text: str) -> str:
- #   """Tokenize and stem text while preserving hashtags as tokens."""
-  #  tokens = re.findall(r"#\w+|\b\w+\b", text.lower())
-   # stemmed_tokens = [STEMMER.stem(token) for token in tokens]
-    #return " ".join(stemmed_tokens)
-    #return " ".join(tokens)  # Return unstemmed tokens for comparison
-
 
 def load_documents(folder_path: str | Path) -> tuple[List[str], List[str]]:
     """Load documents recursively from a folder and extract labels from subfolder names.
@@ -74,8 +59,6 @@ def load_documents(folder_path: str | Path) -> tuple[List[str], List[str]]:
         try:
             with file_path.open("r", encoding="utf-8", errors="ignore") as f:
                 raw = f.read()
-                #normalized_text = normalize_text(raw)
-                #documents.append(normalized_text)
                 tokens = re.findall(r"#\w+|\b\w+\b", raw.lower()) #for hashtags as tokens
                 documents.append(" ".join(tokens))
 
@@ -102,19 +85,9 @@ def create_base_clusters(documents: List[str], keyword_sets: List[List[str]]) ->
     """
     total_matches: Dict[int, int] = {i: 0 for i in range(len(keyword_sets))}
     base_clusters: Dict[int, List[int]] = {}
+    document_count = len(documents)
 
     for doc_index, doc in enumerate(documents):
-       # normalized_doc = normalize_text(doc)
-        # Match whole words only after stemming both the document text and the keyword terms.
-       # matches = [
-       #     i
-        #    for i, keywords in enumerate(keyword_sets)
-        #    if any(
-         #      # re.search(rf"\b{re.escape(STEMMER.stem(keyword.lower()))}\b", normalized_doc)
-         #       re.search(rf"\b{re.escape(  (keyword.lower()))}\b", normalized_doc)
-          #      for keyword in keywords
-           # )
-       # ]
 
         matches = [
             i
@@ -128,12 +101,15 @@ def create_base_clusters(documents: List[str], keyword_sets: List[List[str]]) ->
             base_clusters.setdefault(cluster_id, []).append(doc_index)
 
     print("Document match counts per keyword set:")
+    exclusive_total = 0
+    inexclusive_total = 0
     for set_id, keywords in enumerate(keyword_sets):
-        exclusive_count = len(base_clusters.get(set_id, []))
-        total_count = total_matches.get(set_id, 0)
-        print(f"  cluster {set_id}: total matched {total_count}, exclusive matched {exclusive_count} - keywords={keywords}")
-
-    return base_clusters
+        exclusive_count_for_query = len(base_clusters.get(set_id, []))
+        total_count_for_query = total_matches.get(set_id, 0)
+        print(f"  cluster {set_id}: total matched {total_count_for_query}, exclusive matched {exclusive_count_for_query} - keywords={keywords}")
+        exclusive_total += exclusive_count_for_query
+        inexclusive_total += total_count_for_query 
+    return base_clusters, exclusive_total, inexclusive_total, document_count
 
 
 def evaluate_clustering(true_labels: List[str], pred_labels: List[int]) -> tuple[float, float]:
@@ -280,6 +256,10 @@ def write_results(
     base_v: float,
     classifier_ari: Dict[str, float] | None = None,
     classifier_v: Dict[str, float] | None = None,
+    exclusive_total: int | None = None,
+    inexclusive_total: int | None = None,    
+    document_count: int | None = None,
+   
 ) -> None:
     """Append one experiment row to the CSV results file.
 
@@ -316,8 +296,14 @@ def write_results(
     row.update({         
         "num_classes": num_classes,
         "num_clusters": num_clusters,
+        "clusterCountError": abs(num_classes - num_clusters),
         "base_ARI": base_ari,
-        "base_V": base_v,
+        "base_V": base_v,      
+        "query_exclusive_total": exclusive_total,
+        "query_inexclusive_total": inexclusive_total,    
+        "percentage_exclusive_inclusive": exclusive_total / inexclusive_total * 100 if exclusive_total is not None and inexclusive_total else None,
+        "document_count": document_count,
+        "percentage_docs matched": exclusive_total / document_count * 100 if exclusive_total is not None and document_count else None,
         "keyword_file_name": keyword_file_name,
         "timestamp": datetime.now().isoformat(),
     })    
@@ -365,7 +351,7 @@ def run_experiment(keyword_file: str | Path, dataset_filter: str | None = None, 
     for idx, keywords in enumerate(keyword_sets):
         print(f"  cluster {idx}: {keywords}")
 
-    base_clusters = create_base_clusters(documents, keyword_sets)
+    base_clusters, exclusive_total, inexclusive_total, document_count = create_base_clusters(documents, keyword_sets)
     clustered_indices = sorted(index for cluster in base_clusters.values() for index in cluster)
     doc_to_cluster = {index: cluster_id for cluster_id, cluster in base_clusters.items() for index in cluster}
 
@@ -406,6 +392,9 @@ def run_experiment(keyword_file: str | Path, dataset_filter: str | None = None, 
         base_v=v_measure_base,
         classifier_ari=classifier_ari,
         classifier_v=classifier_v,
+        exclusive_total=exclusive_total,
+        inexclusive_total=inexclusive_total,
+        document_count=document_count,      
     )
 
 
