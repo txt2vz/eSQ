@@ -21,7 +21,9 @@ public final class ESQMain {
     private static final boolean expandKeywordClustersWithPython = true;
     private static final int DEFAULT_RUNS_PER_INDEX = 5;
     private static final List<IndexEnum> INDEXES =
-            List.of(IndexEnum.CRISIS6, IndexEnum.NG5, IndexEnum.R4);
+         //   List.of(IndexEnum.CRISIS6, IndexEnum.NG5, IndexEnum.R4);
+         List.of(IndexEnum.CRISIS3, IndexEnum.CRISIS4, IndexEnum.CRISIS6, IndexEnum.NG3, IndexEnum.NG5, IndexEnum.NG6, IndexEnum.R4, IndexEnum.R5, IndexEnum.R6);
+
     private static final int MAX_WORD_LIST_SIZE = 80;
 
     private ESQMain() {
@@ -48,7 +50,7 @@ public final class ESQMain {
         try (BufferedWriter resultsWriter = Files.newBufferedWriter(
                 Path.of("results", "GAresults.csv"),
                 StandardCharsets.UTF_8)) {
-            resultsWriter.write("index,best_fitness,unique_hits,percent_documents_matched,total_documents");
+            resultsWriter.write("index,best_fitness,unique_hits,percent_documents_matched,total_documents,number_of_queries");
             resultsWriter.newLine();
 
             for (IndexEnum index : INDEXES) {
@@ -73,8 +75,7 @@ public final class ESQMain {
 
                 // Save before moving to the next index: QuerySet uses the shared Indexes state.
                 var querySet = best.toQuerySet();
-                int matchedDocuments = querySet.getTotalHitsAllQueries();
-               // int uniqueHits = best.uniqueHits();
+                int matchedDocuments = querySet.getTotalHitsAllQueries();            
                 double percent = best.totalDocuments() == 0
                         ? 0.0
                         : best.uniqueHits() / (double) best.totalDocuments() * 100.0;
@@ -90,12 +91,13 @@ public final class ESQMain {
 
                 resultsWriter.write(String.format(
                         Locale.ROOT,
-                        "%s,%.2f,%d,%.2f,%d",
+                        "%s,%.2f,%d,%.2f,%d,%d",
                         best.index().name(),
                         best.fitness(),
                         best.uniqueHits(),
                         percent,
-                        best.totalDocuments()));
+                        best.totalDocuments(),
+                        best.queries().size()));
                 resultsWriter.newLine();
                 resultsWriter.flush();
 

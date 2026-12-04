@@ -35,7 +35,7 @@ public class EvolveClusterSearchQuery {
     private static final int MAX_WORDS_PER_QUERY = 3;
     private static final int CODON_MAX = 256;
     private static final int POPULATION_SIZE = 100;
-    private static final int MAX_GENERATIONS = 200;
+    private static final int MAX_GENERATIONS = 400;
 
     private EvolveClusterSearchQuery() {}
 
@@ -46,8 +46,10 @@ public class EvolveClusterSearchQuery {
                 Indexes.orderedIntersectMap);
         int clusterCount = queries.size();
         int uniqueHits = countUniqueHits(toQueries(queries));
+       // double fractionCovered = (double) uniqueHits / Indexes.indexReader.numDocs() ;
+       // return fractionCovered * (1.0 - (0.02d * clusterCount));
 
-        return uniqueHits * (1.0 - (0.02d * clusterCount));
+       return uniqueHits * (1.0 - (0.02d * clusterCount));
     }
 
     private static BooleanQuery.Builder[] toQueries(List<List<TermQuery>> queryTerms) {
@@ -159,7 +161,7 @@ public class EvolveClusterSearchQuery {
                                 : bestUniqueHits / (double) totalDocuments * 100.0;
                         System.out.printf(
                                 Locale.ROOT,
-                                "Generation %d: best fitness %.2f; %d unique hits (%.2f%% of %d %s documents); %d clusters%n",
+                                "Generation %d: best fitness %.2f;  unique hits: %d percentReturned: %.2f%% totalDocs: %d index: %s clusters %d %n",
                                 result.generation(),
                                 result.bestFitness(),
                                 bestUniqueHits,

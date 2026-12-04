@@ -1,4 +1,10 @@
-index,best_fitness,unique_hits,percent_documents_matched,total_documents
-CRISIS6,19816.12,23042,70.99,32458
-NG5,1119.60,1244,62.20,2000
-R4,581.44,632,79.00,800
+index,best_fitness,unique_hits,percent_documents_matched,total_documents,number_of_queries
+CRISIS3,952.02,1107,73.80,1500,7
+CRISIS4,1283.04,1458,72.90,2000,6
+CRISIS6,19999.56,23809,73.35,32458,8
+NG3,794.30,845,70.42,1200,3
+NG5,1155.60,1284,64.20,2000,5
+NG6,1169.52,1329,55.38,2400,6
+R4,580.52,631,78.88,800,4
+R5,325.68,354,70.80,500,4
+R6,682.88,776,64.83,1197,6
