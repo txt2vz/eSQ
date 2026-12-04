@@ -23,15 +23,16 @@ class DatasetConfig:
     description: str = ""
 
 DATASETS: Dict[str, DatasetConfig] = {
+    "R4": DatasetConfig(folder_path="R4", description="Reuters 4 dataset"),
+    "R5": DatasetConfig(folder_path="R5", description="Reuters 5 dataset"),
+    "R6": DatasetConfig(folder_path="R6", description="Reuters 6 dataset"),
     "NG5": DatasetConfig(folder_path="NG5", description="20 Newsgroups subset with 5 classes"),
     "NG6": DatasetConfig(folder_path="NG6", description="20 Newsgroups subset with 6 classes"),
     "NG3": DatasetConfig(folder_path="NG3", description="20 Newsgroups subset with 3 classes"),
     "CRISIS3": DatasetConfig(folder_path="Crisis3", description="Crisis3 dataset"),
     "CRISIS4": DatasetConfig(folder_path="Crisis4", description="Crisis4 dataset"),
     "CRISIS6": DatasetConfig(folder_path="CrisisLexT6", description="CrisisLexT6 dataset"),
-    "R4": DatasetConfig(folder_path="R4", description="Reuters 4 dataset"),
-    "R5": DatasetConfig(folder_path="R5", description="Reuters 5 dataset"),
-    "R6": DatasetConfig(folder_path="R6", description="Reuters 6 dataset"),
+
 }
 
 DELETE_RESULTS_CSV = True  # Set to True to delete the results CSV file at the start of each run
@@ -300,7 +301,7 @@ def write_results(
         "base_ARI": base_ari,
         "base_V": base_v,      
         "query_exclusive_total": exclusive_total,
-        "query_inexclusive_total": inexclusive_total,    
+        "all_query_matches_total": inexclusive_total,    
         "percentage_exclusive_inclusive": exclusive_total / inexclusive_total * 100 if exclusive_total is not None and inexclusive_total else None,
         "document_count": document_count,
         "percentage_docs matched": exclusive_total / document_count * 100 if exclusive_total is not None and document_count else None,

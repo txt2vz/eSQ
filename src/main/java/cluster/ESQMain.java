@@ -3,8 +3,10 @@ package cluster;
 import index.IndexEnum;
 import index.Indexes;
 
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Date;
@@ -18,9 +20,8 @@ public final class ESQMain {
 
     private static final boolean expandKeywordClustersWithPython = true;
     private static final int DEFAULT_RUNS_PER_INDEX = 5;
-    private static final List<IndexEnum> INDEXES = 
-         List.of(IndexEnum.NG5, IndexEnum.R4, IndexEnum.CRISIS6);
-   //    List.of(IndexEnum.NG3, IndexEnum.NG5, IndexEnum.NG6, IndexEnum.R4,  IndexEnum.R5, IndexEnum.R6, IndexEnum.CRISIS3, IndexEnum.CRISIS4, IndexEnum.CRISIS6);
+    private static final List<IndexEnum> INDEXES =
+            List.of(IndexEnum.CRISIS6, IndexEnum.NG5, IndexEnum.R4);
     private static final int MAX_WORD_LIST_SIZE = 80;
 
     private ESQMain() {
@@ -44,47 +45,68 @@ public final class ESQMain {
         }
         deleteExistingJsonFiles(outputDirectory);
 
-        for (IndexEnum index : INDEXES) {
-            System.out.printf("%nRunning %s (%d runs)%n", index.name(), runsPerIndex);
-            EvolveClusterSearchQuery.SearchResult best = null;
-            Indexes.setIndex(index);
-            Indexes.setImportantTermQueryList(MAX_WORD_LIST_SIZE);
+        try (BufferedWriter resultsWriter = Files.newBufferedWriter(
+                Path.of("results", "GAresults.csv"),
+                StandardCharsets.UTF_8)) {
+            resultsWriter.write("index,best_fitness,unique_hits,percent_documents_matched,total_documents");
+            resultsWriter.newLine();
 
-            for (int run = 1; run <= runsPerIndex; run++) {
-                EvolveClusterSearchQuery.SearchResult result = EvolveClusterSearchQuery.run(index, run);
+            for (IndexEnum index : INDEXES) {
+                System.out.printf("%nRunning %s (%d runs)%n", index.name(), runsPerIndex);
+                EvolveClusterSearchQuery.SearchResult best = null;
+                Indexes.setIndex(index);
+                Indexes.setImportantTermQueryList(MAX_WORD_LIST_SIZE);
 
-                System.out.printf(
-                        "Run %d result: fitness %.2f; %d unique hits%n",
-                        run,
-                        result.fitness(),
-                        result.uniqueHits());
+                for (int run = 1; run <= runsPerIndex; run++) {
+                    EvolveClusterSearchQuery.SearchResult result = EvolveClusterSearchQuery.run(index, run);
 
-                if (best == null || result.fitness() > best.fitness()) {
-                    best = result;
+                    System.out.printf(
+                            "Run %d result: fitness %.2f; %d unique hits%n",
+                            run,
+                            result.fitness(),
+                            result.uniqueHits());
+
+                    if (best == null || result.fitness() > best.fitness()) {
+                        best = result;
+                    }
                 }
+
+                // Save before moving to the next index: QuerySet uses the shared Indexes state.
+                var querySet = best.toQuerySet();
+                int matchedDocuments = querySet.getTotalHitsAllQueries();
+               // int uniqueHits = best.uniqueHits();
+                double percent = best.totalDocuments() == 0
+                        ? 0.0
+                        : best.uniqueHits() / (double) best.totalDocuments() * 100.0;
+                System.out.printf(
+                        "%nBest for %s: run %d, fitness %.2f, %d unique hits, %d matched documents (%.2f%%), %d queries%n",
+                        best.index().name(),
+                        best.runNumber(),
+                        best.fitness(),
+                        best.uniqueHits(),
+                        matchedDocuments,
+                        percent,
+                        best.queries().size());
+
+                resultsWriter.write(String.format(
+                        Locale.ROOT,
+                        "%s,%.2f,%d,%.2f,%d",
+                        best.index().name(),
+                        best.fitness(),
+                        best.uniqueHits(),
+                        percent,
+                        best.totalDocuments()));
+                resultsWriter.newLine();
+                resultsWriter.flush();
+
+                querySet.printQueryTermLists();
+
+                File outputFile = new File(
+                        outputDirectory,
+                        best.index().name() + "__keywordSet.json");
+                querySet.writeQueryTermsJson(outputFile);
+
             }
-
-            // Save before moving to the next index: QuerySet uses the shared Indexes state.
-            double percent = best.totalDocuments() == 0
-                    ? 0.0
-                    : best.uniqueHits() / (double) best.totalDocuments() * 100.0;
-            System.out.printf(
-                    "%nBest for %s: run %d, fitness %.2f, %d unique hits (%.2f%%), %d queries%n",
-                    best.index().name(),
-                    best.runNumber(),
-                    best.fitness(),
-                    best.uniqueHits(),
-                    percent,
-                    best.queries().size());
-
-            var querySet = best.toQuerySet();
-            querySet.printQueryTermLists();
-
-            File outputFile = new File(
-                    outputDirectory,
-                    best.index().name() + "__keywordSet.json");
-            querySet.writeQueryTermsJson(outputFile);
-
         }
         final Date endJavaRun = new Date();
         TimeDuration duration = TimeCategory.minus(endJavaRun, startRun);
