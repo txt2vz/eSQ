@@ -2,33 +2,29 @@
     "dataSetName": "CRISIS6",
     "keyWordClusters": [
         [
-            "boston",
-            "suspects",
-            "marathon"
+            "hurricane"
         ],
         [
-            "hurricane",
-            "sandy"
+            "flood",
+            "river",
+            "queensland"
+        ],
+        [
+            "boston",
+            "bomb",
+            "bombing"
+        ],
+        [
+            "explosion",
+            "waco",
+            "texas"
         ],
         [
             "oklahoma"
         ],
         [
-            "moore"
-        ],
-        [
             "#yycflood",
             "#yyc"
-        ],
-        [
-            "flood",
-            "queensland",
-            "river"
-        ],
-        [
-            "texas",
-            "injured",
-            "explosion"
         ]
     ]
 }
